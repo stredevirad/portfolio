@@ -3,6 +3,17 @@ import type { ExperienceItem } from './types';
 
 export const experience: ExperienceItem[] = [
   {
+    id: 'composer-lock',
+    kind: 'milestone',
+    title: 'Fixed a Windows compatibility issue in CVE Binary Tool',
+    org: 'OpenSSF · open-source contribution',
+    period: 'Dec 2026',
+    start: '2026-12-20',
+    points: ['The PHP parser now reads composer.lock as UTF-8. A regression test simulates a Windows default encoding that could break valid files.'],
+    link: { label: 'Merged change and test', href: 'https://github.com/ossf/cve-bin-tool/pull/6238' },
+    status: 'verified',
+  },
+  {
     id: 'kerala',
     kind: 'milestone',
     title: 'Released KeralaFloodBench on GitHub',

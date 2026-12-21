@@ -87,7 +87,13 @@ Wording rule: describe it as an educational workbench that runs on a laptop CPU 
 - **Team project (team of four). Joshua owned the dispatch and handover layer.** 📝 MASTERPROMPT §1
 - **1st place, THROTTLE** — 16-hour inter-college hackathon. 📝 MASTERPROMPT §1 (no repo evidence; owner's statement)
 
+## Open-source maintenance (verified 2026-12-21)
+
+- [OpenSSF CVE Binary Tool, merged 2026-12-20](https://github.com/ossf/cve-bin-tool/pull/6238). The [parser and regression test](https://github.com/ossf/cve-bin-tool/commit/a79f9ee6d7098278a3905ba52c406df6fd8e041b) specify UTF-8 for composer.lock and simulate a cp1252 fallback. Compatibility contribution only.
+
 ## Secondary / lab projects
+
+- CSV Doctor (checked 2026-12-21). [Source and authorship disclosure](https://github.com/stredevirad/csv-doctor/tree/bbcb7c2377e5a74bcf544867de20b3ce5ca7d765) and [synthetic inputs, reports and cleaned copies](https://github.com/stredevirad/csv-doctor/tree/bbcb7c2377e5a74bcf544867de20b3ce5ca7d765/examples) demonstrate missing values, duplicate detection and uneven rows. Cleaning is opt-in.
 
 | Project | Facts | Source |
 |---|---|---|
