@@ -28,7 +28,7 @@ export function Contact() {
     <section className="section contact" id="contact" ref={ref} aria-labelledby="contact-title">
       <div className="wrap">
         <p className="eyebrow" data-reveal>
-          07 — Contact
+          08 — Contact
         </p>
         <h2 className="contact__title" id="contact-title" data-split data-vel>
           Got a hard problem? <span className="accent">Let’s talk.</span>

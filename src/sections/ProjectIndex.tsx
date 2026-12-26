@@ -92,7 +92,7 @@ export function ProjectIndex() {
         <div className="section__head section__head--split">
           <div style={{ display: 'grid', gap: 'var(--space-m)' }}>
             <p className="eyebrow" data-reveal>
-              03 — Everything else
+              04 — Everything else
             </p>
             <h2 className="h-section" id="projects-title" data-split data-vel>
               All projects.

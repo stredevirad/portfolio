@@ -7,8 +7,8 @@ Live at `https://stredevirad.github.io/portfolio/` (Vite `base: '/portfolio/'`).
 
 | Route | What | File emitted by the build |
 |---|---|---|
-| `/` | Home: hero → manifesto → work reel → project index → experience → achievements → skills → contact | `dist/index.html` |
-| `/work/<slug>` | Case study (aegis, kerala-flood-bench, cold-chain-handshake, deep-learning-tutor, grammar-tax) | `dist/work/<slug>/index.html` |
+| `/` | Home: hero → manifesto → work reel → open source → project index → experience → achievements → skills → contact | `dist/index.html` |
+| `/work/<slug>` | Case study (linguagrid, aegis, kerala-flood-bench, cold-chain-handshake, deep-learning-tutor, grammar-tax) | `dist/work/<slug>/index.html` |
 | `/resume` | Recruiter view as a page (same component as Recruiter mode); used to print the PDF | `dist/resume/index.html` |
 | anything else | Not-found page | `dist/404.html` (GitHub Pages serves it with HTTP 404) |
 
@@ -32,6 +32,7 @@ Client-side navigation uses a ~1 KB History-API router (`src/lib/router.tsx`), w
 │   │   ├── <Hero/>                     real HTML text (LCP) + <HeroCanvas/> (lazy three.js) or <HeroFallback/> (SVG)
 │   │   ├── <Manifesto/>                "Evidence over guesses" + how I work (AI-assistance disclosure)
 │   │   ├── <WorkReel/>                 pinned horizontal (desktop) / vertical (mobile) flagship cards → Flip to case study
+│   │   ├── <OpenSource/>               merged pull requests by project, from content/opensource.ts (no runtime GitHub call)
 │   │   ├── <ProjectIndex/>             all projects + <FilterChips/> (Flip re-layout)
 │   │   ├── <Experience/>               self-drawing timeline
 │   │   ├── <Achievements/>             counters (real values only) + <Marquee/>
@@ -67,7 +68,7 @@ type Project = {
   caseStudy?: { problem; approach; architecture: Diagram; owned: string[]; results: Metric[]; caveats: string[]; aiDisclosure: string };
 };
 ```
-Files: `site.ts` (identity, links, positioning), `projects.ts`, `experience.ts`, `achievements.ts`, `skills.ts`,
+Files: `site.ts` (identity, links, positioning), `projects.ts`, `opensource.ts` (merged pull requests; both counts are derived), `experience.ts`, `achievements.ts`, `skills.ts`,
 `terminal.ts`/`ask.ts` (derived Q&A index), `types.ts`.
 
 ## 4. Animation orchestration

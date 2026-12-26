@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { mergedCount } from '../src/content/opensource';
 
-const slugs = ['aegis', 'kerala-flood-bench', 'cold-chain-handshake', 'deep-learning-tutor', 'grammar-tax'];
+const slugs = ['linguagrid', 'aegis', 'kerala-flood-bench', 'cold-chain-handshake', 'deep-learning-tutor', 'grammar-tax'];
 const routes = ['', 'resume/', ...slugs.map((s) => `work/${s}/`)];
 
 /** Collects console errors/warnings and page errors (WebGL driver chatter from headless GPUs is ignored). */
@@ -46,8 +47,8 @@ test.describe('routes', () => {
   test('client-side navigation to a case study and back', async ({ page }) => {
     await page.goto('');
     await page.locator('#work .pcard__title a').first().click();
-    await expect(page).toHaveURL(/\/work\/aegis\/$/);
-    await expect(page.locator('h1')).toHaveText(/Aegis/i);
+    await expect(page).toHaveURL(/\/work\/linguagrid\/$/);
+    await expect(page.locator('h1')).toHaveText(/LinguaGrid/i);
     await page.goBack();
     await expect(page).toHaveURL(/\/portfolio\/$/);
   });
@@ -196,6 +197,22 @@ test.describe('content rules', () => {
         expect(html, `${banned} on /${r}`).not.toContain(banned);
       }
     }
+  });
+
+  test('no phone number and no retired claims', async ({ request }) => {
+    for (const r of routes) {
+      const html = await (await request.get(r)).text();
+      for (const banned of ['+91', '2.3×', '39 of 40']) {
+        expect(html, `${banned} on /${r}`).not.toContain(banned);
+      }
+    }
+  });
+});
+
+test.describe('open source', () => {
+  test('the section links every merged pull request', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('#open-source a[href*="/pull/"]')).toHaveCount(mergedCount);
   });
 });
 

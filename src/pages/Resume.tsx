@@ -3,6 +3,7 @@
 import { site } from '../content/site';
 import { experience } from '../content/experience';
 import { projects } from '../content/projects';
+import { merged, prUrl } from '../content/opensource';
 import { achievements } from '../content/achievements';
 import { skillGroups } from '../content/skills';
 import { Link } from '../lib/router';
@@ -39,7 +40,7 @@ export function Resume({ mode }: { mode: 'recruiter' | 'page' }) {
 
         <header>
           <h1>{site.name}</h1>
-          <p className="resume__role">AI &amp; Python engineer — LLM agents, evaluation pipelines and well-tested Python backends.</p>
+          <p className="resume__role">AI &amp; Python engineer — Python backends, LLM apps and open-source fixes.</p>
           <ul className="resume__contact" role="list">
             <li>{site.location}</li>
             <li>
@@ -96,6 +97,23 @@ export function Resume({ mode }: { mode: 'recruiter' | 'page' }) {
               </ul>
             </div>
           ))}
+        </section>
+
+        <section aria-labelledby="r-oss">
+          <h2 id="r-oss">Open source</h2>
+          <ul className="resume__points">
+            {merged.map((p) => (
+              <li key={p.repo}>
+                <b>{p.name}</b> ({p.about}): {p.prs[0]?.text}
+                {p.prs.map((pr, i) => (
+                  <span key={pr.n}>
+                    {i === 0 ? '\u00A0' : ' '}
+                    <a href={prUrl(p.repo, pr.n)}>#{pr.n}</a>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section aria-labelledby="r-proj">
@@ -158,7 +176,7 @@ export function Resume({ mode }: { mode: 'recruiter' | 'page' }) {
         </section>
 
         <p className="resume__foot">
-          Every number above links to its source on {site.url.replace('https://', '')}. Facts last checked {site.lastVerified}.
+          Project numbers link to their sources on {site.url.replace('https://', '')}. Facts last checked {site.lastVerified}.
         </p>
       </div>
     </div>

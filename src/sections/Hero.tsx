@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { site } from '../content/site';
+import { mergedCount, projectCount } from '../content/opensource';
 import { evidenceGraph, rng } from '../webgl/layout';
 import { motionAllowed, usePrefs } from '../lib/prefs';
 import { fpsProbe, hasFinePointer, isLowEnd, webglAvailable, whenIdle } from '../lib/device';
@@ -204,9 +205,14 @@ export function Hero() {
           </div>
           <ul className="hero__proof" role="list" aria-label="Highlights" data-intro>
             <li>
-              <Link to="/work/cold-chain-handshake/" data-cursor="view">
-                <b>1st place</b> THROTTLE hackathon
+              <Link to="/work/linguagrid/" data-cursor="view">
+                <b>1st place</b> Offline AI Translation, SolYield AI Hackathon 2026
               </Link>
+            </li>
+            <li>
+              <a href={withBase('/#open-source')} onClick={(e) => (e.preventDefault(), scrollTo('open-source'))}>
+                <b>{mergedCount} merged pull requests</b> in {projectCount} open-source projects
+              </a>
             </li>
             <li>
               <a href={withBase('/#achievements')} onClick={(e) => (e.preventDefault(), scrollTo('achievements'))}>

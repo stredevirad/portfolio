@@ -81,3 +81,17 @@ Brief: `JHJportfolio_MASTERPROMPT.md` (git-ignored: private brief, not published
   locally before trusting a single production number.
 - Next: the remaining home TBT is mostly style/layout and rendering work (large DOM, preloader + intro animation), not
   JS size — see the main-thread breakdown in `docs/lighthouse/production-home.report.html`.
+
+## Site refresh ✅ (2026-12-26)
+- New: LinguaGrid (first flagship, sixth case study), an Open source section (`src/sections/OpenSource.tsx`, data in
+  `src/content/opensource.ts`), the SolYield award, availability from May 2027, and new hero highlights. Section numbers run 01–08.
+- Copy leads with the measured result and points to each project's README for the full results; rule 3 in `CLAUDE.md` has the
+  words each number keeps. Aegis, KeralaFloodBench, Deep Learning Tutor and Grammar Tax were reworded to match.
+- Every repo-backed number was read again on 2026-12-26 and matches its source. The 14 merged pull requests were recounted with
+  the GitHub search and checked against their commits.
+- Layout: six header links on one line from 1240 px (menu button below that); awards in a 3 × 2 grid from 1200 px; case-study
+  titles are sized to their longest word, so names like LinguaGrid no longer break mid-word; long source paths wrap on phones.
+- Checks: 44 Playwright tests, no horizontal overflow from 320 to 1920 px, initial JS 132.4 KB gzip. The resume PDF is 3 pages.
+- Known: the "keyboard: skip link and visible focus" test is timing-dependent (it also failed in 12 of 30 repeats on the
+  previous version); CI retries once. The first-visit intro can take focus away from the first link.
+- Next (optional): make that test wait for the intro, and re-run Lighthouse on production after the deploy.

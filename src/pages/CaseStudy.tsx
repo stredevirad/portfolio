@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import type { CSSProperties } from 'react';
 import { caseStudies, projectBySlug } from '../content/projects';
 import { Link } from '../lib/router';
 import { useGsap, useIsoLayoutEffect } from '../lib/hooks';
@@ -37,6 +38,8 @@ export function CaseStudy({ slug }: { slug: string }) {
   const i = caseStudies.findIndex((c) => c.slug === slug);
   const prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length]!;
   const next = caseStudies[(i + 1) % caseStudies.length]!;
+  // The title is sized so its longest word fits on one line (see .cs-title).
+  const titleStyle = { '--longest-word': Math.max(...p.title.split(' ').map((w) => w.length)) } as CSSProperties;
   let n = 0;
   const label = (t: string) => {
     n += 1;
@@ -55,7 +58,7 @@ export function CaseStudy({ slug }: { slug: string }) {
           ← All work
         </Link>
         <p className="eyebrow">{p.kicker}</p>
-        <h1 className="cs-title" id="cs-title" data-split>
+        <h1 className="cs-title" id="cs-title" style={titleStyle} data-split>
           {p.title}
         </h1>
         <div className="cs-intro">
@@ -177,7 +180,7 @@ export function CaseStudy({ slug }: { slug: string }) {
               ))}
             </ul>
             <h3 className="eyebrow" style={{ marginTop: 'var(--space-m)' }}>
-              What these numbers don’t show
+              About these results
             </h3>
             <ul className="cs-caveats">
               {cs.caveats.map((c) => (

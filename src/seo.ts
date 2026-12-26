@@ -29,7 +29,7 @@ export function metaFor(route: Route): Meta {
     case 'resume':
       return {
         title: `Resume — ${site.name}`,
-        description: `Plain, printable resume of ${site.name}: ${site.role} in ${site.locationShort}. Experience, projects, awards and skills.`,
+        description: `Plain, printable resume of ${site.name}: ${site.role} in ${site.locationShort}. Experience, open source, projects, awards and skills.`,
         url: `${site.url}resume/`,
         type: 'profile',
       };

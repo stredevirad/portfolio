@@ -40,14 +40,14 @@ export function Experience() {
         <div className="section__head section__head--split">
           <div style={{ display: 'grid', gap: 'var(--space-m)' }}>
             <p className="eyebrow" data-reveal>
-              04 — Experience &amp; milestones
+              05 — Experience &amp; milestones
             </p>
             <h2 className="h-section" id="exp-title" data-split data-vel>
               What I’ve done so far.
             </h2>
           </div>
           <p className="lede" data-reveal>
-            One research internship, one degree in progress, and the projects I shipped along the way — newest first.
+            One research internship, one degree in progress, and the projects and open-source fixes I shipped along the way — newest first.
           </p>
         </div>
         <div className="timeline">

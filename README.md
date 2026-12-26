@@ -12,7 +12,7 @@ Designed and directed by Joshua; built with Claude Code.
 
 ## What's inside
 
-- Prerendered home page, five case studies (`/work/<slug>/`) and a plain resume page (`/resume/`) — every route is real HTML, so deep links, link previews and no-JS visits work.
+- Prerendered home page, six case studies (`/work/<slug>/`) and a plain resume page (`/resume/`) — every route is real HTML, so deep links, link previews and no-JS visits work.
 - WebGL hero (lazy three.js particle field that snaps from noise into an evidence graph) with a static SVG fallback for reduced motion, low-end devices and no-WebGL.
 - First-visit preloader, pinned horizontal work reel with a Flip hand-off into each case study, self-drawing timeline, animated architecture diagrams, custom cursor, magnetic buttons, scroll-velocity type.
 - Toggles that persist: theme (circular View Transitions reveal), motion, sound (Web Audio, synthesised — no samples), and **Recruiter mode** — a fast, single-column, printable view with a resume PDF generated at build time from the same content.
@@ -46,6 +46,7 @@ All facts and copy live in typed files under [`src/content/`](src/content/) — 
 |---|---|
 | `site.ts` | name, links, hero lines, principles, navigation, meta |
 | `projects.ts` | projects, case studies, architecture diagrams, results (as sourced `Claim`s) |
+| `opensource.ts` | merged pull requests; the counts on the site come from this list |
 | `experience.ts` | timeline |
 | `achievements.ts` | awards, certificates, marquee |
 | `skills.ts` | skill groups (no bars, no percentages) |

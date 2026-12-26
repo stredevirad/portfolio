@@ -1,17 +1,28 @@
 // Experience timeline. Dates: owner's fact sheet (internship, education) and repo release/report dates (milestones).
 import type { ExperienceItem } from './types';
+import { mergedCount, projectCount } from './opensource';
 
 export const experience: ExperienceItem[] = [
   {
-    id: 'composer-lock',
+    id: 'open-source',
     kind: 'milestone',
-    title: 'Fixed a Windows compatibility issue in CVE Binary Tool',
-    org: 'OpenSSF · open-source contribution',
+    title: `${mergedCount} pull requests merged into ${projectCount} open-source projects`,
+    org: 'Open source',
     period: 'Dec 2026',
-    start: '2026-12-20',
-    points: ['The PHP parser now reads composer.lock as UTF-8. A regression test simulates a Windows default encoding that could break valid files.'],
-    link: { label: 'Merged change and test', href: 'https://github.com/ossf/cve-bin-tool/pull/6238' },
+    start: '2026-12-24',
+    points: ['OpenSSF’s CVE Binary Tool now unpacks 84 of 84 regular files from an Alpine Linux image, up from 11, and libtorrent’s Python wheel build now checks its Boost download.'],
     status: 'verified',
+  },
+  {
+    id: 'linguagrid',
+    kind: 'milestone',
+    title: 'Won the Offline AI Translation challenge at the SolYield AI Hackathon 2026',
+    org: 'Solo entry',
+    period: 'Dec 2026',
+    start: '2026-12-13',
+    points: ['1st place with LinguaGrid, a desktop translator for English, Malayalam and Hindi that works with no network.'],
+    link: { label: 'Case study', href: '/work/linguagrid/', internal: true },
+    status: 'owner-stated',
   },
   {
     id: 'kerala',
@@ -20,7 +31,7 @@ export const experience: ExperienceItem[] = [
     org: 'Independent research',
     period: 'Nov 2026',
     start: '2026-11-18',
-    points: ['Final report on why a local LLM GIS agent fails: 39 of 40 failed runs were tool misuse, not missing domain knowledge.'],
+    points: ['A local LLM GIS agent with a 20-question locked benchmark. A rewritten reply parser recovered 363 tool calls, and 2 inherited GIS bugs were fixed with regression tests.'],
     link: { label: 'Case study', href: '/work/kerala-flood-bench/', internal: true },
     status: 'verified',
   },
@@ -57,8 +68,9 @@ export const experience: ExperienceItem[] = [
     location: 'Kochi',
     points: [
       'Worked under Dr. Sudheep Elayidom.',
-      'Built Deep Learning Tutor, a Streamlit workbench for training and evaluating small neural networks, with Grad-CAM explanations and an AI tutor (Gemini or Ollama).',
-      'Reworked it after completing the NPTEL Deep Learning course: a test set evaluated once, measured results, 478 tests in CI.',
+      'Built Deep Learning Tutor, a Python, Streamlit and TensorFlow app that trains and explains neural networks, in English and Malayalam.',
+      'Added an LLM agent with 5 tools (Gemini function calling), RAG search over uploaded PDFs and an MCP server that runs training jobs in the background.',
+      'Reworked it afterwards: sidebar clicks 6.3× faster, 97% less embedding memory, 478 tests in CI.',
     ],
     link: { label: 'Case study', href: '/work/deep-learning-tutor/', internal: true },
     status: 'owner-stated',

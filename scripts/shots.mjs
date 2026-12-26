@@ -10,14 +10,14 @@ import { createServer, listen } from './serve.mjs';
 const out = process.argv[2] ?? 'docs/screenshots';
 const widths = (process.argv[3] ?? '390,768,1440').split(',').map(Number);
 const themes = (process.argv[4] ?? 'dark,light').split(',');
-const routes = (process.env.ROUTES ?? '/,/work/aegis/,/resume/').split(',');
+const routes = (process.env.ROUTES ?? '/,/work/linguagrid/,/work/aegis/,/work/kerala-flood-bench/,/work/cold-chain-handshake/,/work/deep-learning-tutor/,/work/grammar-tax/,/resume/').split(',');
 await mkdir(out, { recursive: true });
 
 const server = createServer();
 const port = await listen(server, 0);
 const origin = `http://127.0.0.1:${port}/portfolio`;
 const browser = await chromium.launch();
-const sections = ['top', 'about', 'work', 'projects', 'experience', 'achievements', 'skills', 'contact'];
+const sections = ['top', 'about', 'work', 'open-source', 'projects', 'experience', 'achievements', 'skills', 'contact'];
 try {
   for (const theme of themes) {
     for (const w of widths) {

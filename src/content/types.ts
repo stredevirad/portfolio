@@ -32,8 +32,8 @@ export type Tier = 'flagship' | 'lab' | 'archive';
 export type SkillId =
   | 'python' | 'java' | 'kotlin' | 'sql'
   | 'android'
-  | 'tensorflow' | 'gradcam' | 'llm-apis' | 'agents-eval'
-  | 'fastapi' | 'postgresql' | 'supabase'
+  | 'tensorflow' | 'gradcam' | 'llm-apis' | 'agents-eval' | 'rag' | 'mcp' | 'scikit-learn'
+  | 'fastapi' | 'postgresql' | 'supabase' | 'streamlit'
   | 'git' | 'docker' | 'gh-actions' | 'pytest' | 'linux'
   | 'gcp' | 'earth-engine' | 'qgis';
 

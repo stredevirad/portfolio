@@ -140,7 +140,7 @@ export function WorkReel() {
             02 — Selected work
           </p>
           <h2 className="h-section" id="work-title" data-split data-vel>
-            Three projects, evidence attached.
+            Four projects, evidence attached.
           </h2>
         </div>
         <div style={{ display: 'grid', gap: 'var(--space-s)', justifyItems: 'start' }}>

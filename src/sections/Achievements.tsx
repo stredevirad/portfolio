@@ -44,7 +44,7 @@ export function Achievements() {
         <div className="section__head section__head--split">
           <div style={{ display: 'grid', gap: 'var(--space-m)' }}>
             <p className="eyebrow" data-reveal>
-              05 — Awards &amp; certificates
+              06 — Awards &amp; certificates
             </p>
             <h2 className="h-section" id="awards-title" data-split data-vel>
               Results, not adjectives.

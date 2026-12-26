@@ -166,7 +166,7 @@ export default function Terminal() {
         if (arg === 'hire-me' || arg === 'hire me') {
           print(
             <span>
-              <span className="ok">[sudo]</span> permission granted.{'\n'}Checking evidence… 5 case studies, sources attached. Verdict: worth an interview.{'\n'}Next step: {site.email} (copied).
+              <span className="ok">[sudo]</span> permission granted.{'\n'}Checking evidence… {caseStudies.length} case studies, sources attached. Verdict: worth an interview.{'\n'}Next step: {site.email} (copied).
             </span>,
           );
           void copyText(site.email, 'Email copied');

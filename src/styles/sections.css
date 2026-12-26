@@ -207,6 +207,7 @@
 .hero__proof b {
   color: var(--fg);
   font-weight: 700;
+  white-space: nowrap;
 }
 .hero__scroll {
   display: none;
@@ -565,6 +566,7 @@
   color: var(--fg-muted);
 }
 .claim__source {
+  overflow-wrap: anywhere; /* long file paths must not widen the card on phones */
   font-family: var(--font-mono);
   font-size: var(--step--2);
   color: var(--fg-muted);
@@ -655,6 +657,9 @@
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+.pitem__top .tag--award {
+  white-space: normal; /* long award names wrap on very narrow screens */
+}
 .pitem h3 {
   font-family: var(--font-display);
   font-size: var(--step-2);
@@ -680,6 +685,50 @@
 }
 .pitem[data-hl='1'] {
   border-color: var(--accent);
+}
+
+/* ================= Open source (type and spacing follow .tl-item) ================= */
+.oss {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xl);
+}
+.oss-item,
+.oss-item__head {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.oss-item h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.oss-item__about {
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+.oss-item ul {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.1em;
+  color: var(--fg-muted);
+  max-width: 64ch;
+}
+.oss__note {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  max-width: 64ch;
+}
+@media (min-width: 900px) {
+  .oss-item {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    column-gap: 3.2rem;
+  }
 }
 
 /* ================= Experience ================= */
@@ -819,10 +868,7 @@ html:not([data-motion='full']) .tl-item::before {
   .awards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .award:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
-  .award:nth-child(n + 3) {
+  .award {
     grid-column: span 2;
   }
 }
@@ -1146,7 +1192,7 @@ html[data-motion='reduced'] .marquee li {
 }
 .cs-title {
   font-family: var(--font-display);
-  font-size: var(--step-display);
+  font-size: min(var(--step-display), calc((min(100vw, var(--maxw)) - 2 * var(--gutter)) / (var(--longest-word, 8) * 0.71)));
   font-weight: 750;
   letter-spacing: -0.05em;
   line-height: 0.86;

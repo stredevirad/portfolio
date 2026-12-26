@@ -5,6 +5,16 @@ import type { Achievement } from './types';
 
 export const achievements: Achievement[] = [
   {
+    id: 'solyield',
+    count: 1,
+    suffix: 'st',
+    display: '1st',
+    title: 'SolYield AI Hackathon 2026',
+    detail: '1st place, solo, in the Offline AI Translation challenge with LinguaGrid.',
+    project: 'linguagrid',
+    status: 'owner-stated',
+  },
+  {
     id: 'throttle',
     count: 1,
     suffix: 'st',
@@ -41,7 +51,7 @@ export const achievements: Achievement[] = [
     suffix: 'th',
     display: '4th',
     title: 'NeST Digital GIS Mapathon',
-    detail: '4th place with UrbanTherm.',
+    detail: '4th of 100+ teams, with UrbanTherm.',
     project: 'urbantherm',
     status: 'owner-stated',
   },
@@ -57,6 +67,7 @@ export const achievements: Achievement[] = [
 ];
 
 export const marqueeItems = [
+  'SolYield Offline AI Translation — 1st place',
   'THROTTLE — 1st place',
   'V-Guard Big Idea 2026 — Special Jury Award',
   'NeST Digital GIS Mapathon — 4th place',

@@ -413,6 +413,7 @@ main:focus {
   text-decoration: none;
   color: var(--fg-muted);
   padding-block: 0.4em;
+  white-space: nowrap;
   transition: color var(--dur-xs);
 }
 .nav a::after {
@@ -584,7 +585,7 @@ main:focus {
     display: inline-flex;
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   .nav,
   .toggles,
   .kbd-btn {

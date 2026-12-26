@@ -18,10 +18,7 @@ Read order for any new session: this file → `docs/PROGRESS.md` → `docs/PORTF
    - No phone number, no street address.
    - The easter-egg nickname appears only inside the hidden unlock (below) — never in visible copy, titles, meta,
      sitemap, the resume PDF or the README.
-3. Context that must always render next to numbers (council Phase 0): Aegis "0 confidently wrong" always with
-   "2 partially correct · 6 abstained · 0 fully correct" on 8 captures; the 15 synthetic scenarios are "a regression gate,
-   not an accuracy estimate"; KeralaFloodBench leads with the failure finding (39 of 40), then 12/52 with "one complete run";
-   Grammar Tax 1.47× always with "~+1.5 % end-to-end … not merged upstream". Test counts are static, never animated.
+3. Copy leads with the measured result; each project's README has the full results. A number keeps the words it depends on: "synthetic" (Aegis), "sidebar" (Deep Learning Tutor), "mask" and "grammar-first" (Grammar Tax), "inherited" (GISclaw fixes), "simulated" (Cold Chain), "pretrained" and "detected" (LinguaGrid). Call a change merged only if it's in `opensource.ts`; GISclaw and llama.cpp changes aren't. LinguaGrid is never called open source. Aegis "2.3× faster" and KeralaFloodBench "39 of 40" are retired; don't re-add them. Test counts are static, never animated.
 4. Team projects are credited as team projects with Joshua's role. AI-assistance disclosures only where the repo states them.
 
 ## Hidden easter egg (documented here only)
@@ -58,8 +55,10 @@ src/entry-server.tsx       SSR entry used only by scripts/postbuild.mjs
 src/App.tsx                shell: router, global effects (Lenis, shortcuts, velocity, route changes), overlays
 src/seo.ts                 per-route title/description/canonical/OG/JSON-LD
 src/content/*.ts           ALL facts and copy (projects, experience, achievements, skills, site). Edit here, not in components.
+src/content/opensource.ts  merged pull requests; `mergedCount` and `projectCount` come from this list, never typed by hand
 src/content/types.ts       content model incl. Claim { value, label, context, source, asOf, status }
-src/sections/*.tsx         home sections: Hero, Manifesto, WorkReel, ProjectIndex, Experience, Achievements, Skills, Contact
+src/sections/*.tsx         home sections: Hero, Manifesto, WorkReel, OpenSource, ProjectIndex, Experience, Achievements, Skills, Contact
+src/sections/OpenSource.tsx  merged pull requests by project (`#open-source`), built like Experience.tsx
 src/pages/*.tsx            Home, CaseStudy, Resume (recruiter mode + /resume + PDF), NotFound
 src/components/*.tsx       Header, Toggles, Cursor, Preloader, ArchitectureDiagram, Claim, Media (Picture/Cover), Chrome
 src/overlays/*.tsx         lazy: CommandPalette (Ctrl/⌘+K), Terminal (`), Unlock (hidden)
@@ -83,7 +82,7 @@ docs/                      facts, open questions, architecture, ADRs, design res
 
 ## Performance budget (enforced in CI)
 
-Initial JS ≤ 200 KB gzip (currently ~129 KB). The scroll kit (ScrollTrigger, SplitText, Flip, Lenis; 33.5 KB) is a lazy
+Initial JS ≤ 200 KB gzip (currently ~132 KB). The scroll kit (ScrollTrigger, SplitText, Flip, Lenis; 33.5 KB) is a lazy
 chunk primed on first input or idle (after the preloader) — use `coreGsap()` for first-paint animation and `useGsap()` for
 anything scroll-driven; never call `ensureGsap()` outside a `useGsap` callback. three.js is a lazy chunk, loaded only after idle (fine pointers) or first
 interaction (touch), and only if WebGL + capability check + FPS probe pass. DPR ≤ 1.5; loop pauses offscreen/hidden.

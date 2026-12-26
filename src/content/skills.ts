@@ -22,6 +22,9 @@ export const skillGroups: SkillGroup[] = [
       { id: 'llm-apis', label: 'LLM APIs (Gemini, Ollama)' },
       { id: 'tensorflow', label: 'TensorFlow / Keras' },
       { id: 'gradcam', label: 'Grad-CAM' },
+      { id: 'rag', label: 'RAG' },
+      { id: 'mcp', label: 'MCP servers' },
+      { id: 'scikit-learn', label: 'scikit-learn' },
     ],
   },
   {
@@ -31,6 +34,7 @@ export const skillGroups: SkillGroup[] = [
       { id: 'fastapi', label: 'FastAPI' },
       { id: 'postgresql', label: 'PostgreSQL' },
       { id: 'supabase', label: 'Supabase' },
+      { id: 'streamlit', label: 'Streamlit' },
     ],
   },
   {

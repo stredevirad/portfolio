@@ -28,7 +28,7 @@ export function Skills() {
         <div className="section__head section__head--split">
           <div style={{ display: 'grid', gap: 'var(--space-m)' }}>
             <p className="eyebrow" data-reveal>
-              06 — Skills
+              07 — Skills
             </p>
             <h2 className="h-section" id="skills-title" data-split data-vel>
               Python first. Then the rest.

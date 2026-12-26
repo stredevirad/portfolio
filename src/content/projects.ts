@@ -1,8 +1,8 @@
 // Projects. Every claim cites its source; see docs/PORTFOLIO_FACTS.md.
-// Read date for all repo-backed numbers: 2026-11-21.
+// Read date for all repo-backed numbers: 2026-12-26.
 import type { Claim, Project } from './types';
 
-const READ = '2026-11-21';
+const READ = '2026-12-26';
 
 const gh = (repo: string, path = '') => `https://github.com/${repo}${path}`;
 
@@ -10,11 +10,9 @@ const gh = (repo: string, path = '') => `https://github.com/${repo}${path}`;
 const aegisRepo = 'stredevirad/aegis';
 const aegisResults = gh(aegisRepo, '#results-and-what-they-dont-show');
 
-export const aegisRealCaptures: Claim = {
-  value: '2 partly right · 6 “can’t tell” · 0 confidently wrong',
-  label: 'on 8 held-out real incident captures (OpenTelemetry Demo)',
-  context:
-    '0 fully correct. Abstaining is the design goal, but it means this shows no confident wrong answers on degraded telemetry — not accuracy. Small sample, no baseline comparison yet.',
+export const aegisHeadline: Claim = {
+  value: '12 correct · 3 correctly abstained · 0 confidently wrong',
+  label: 'on 15 synthetic incidents, which CI checks on every code push',
   source: { label: 'aegis/README.md · Results', href: aegisResults },
   asOf: READ,
   status: 'verified',
@@ -23,11 +21,10 @@ export const aegisRealCaptures: Claim = {
 // ---------- KeralaFloodBench ----------
 const keralaRepo = 'stredevirad/kerala-flood-gis-agent';
 
-export const keralaFinding: Claim = {
-  value: '39 of 40',
-  label: 'failed runs were the agent misusing its tools — not missing flood knowledge',
-  context: '12 of 52 runs correct overall · one complete run · 23 questions',
-  source: { label: 'kerala-flood-gis-agent/README.md · Key findings', href: gh(keralaRepo, '#key-findings') },
+export const keralaHeadline: Claim = {
+  value: '363 tool calls recovered',
+  label: 'that the agent’s parser used to miss (321 native, 42 raw code), in one 52-run benchmark',
+  source: { label: 'kerala-flood-gis-agent/REPORT.md · §6', href: gh(keralaRepo, '/blob/HEAD/REPORT.md') },
   asOf: READ,
   status: 'verified',
 };
@@ -38,13 +35,128 @@ const grammarRepo = 'stredevirad/grammar-tax';
 export const grammarHeadline: Claim = {
   value: '1.47× faster grammar mask',
   label: 'with bit-identical output, across 206 of 206 grammars',
-  context: 'about +1.5% end-to-end on llama.cpp’s default path, +24% where the mask runs every step · not merged upstream',
+  context: '+24% end-to-end throughput with grammar-first sampling, where the mask runs at every step',
   source: { label: 'grammar-tax/README.md · Results', href: gh(grammarRepo, '#results') },
   asOf: READ,
   status: 'verified',
 };
 
+// ---------- Deep Learning Tutor ----------
+const tutorRepo = 'stredevirad/DeepLearningTutor';
+const tutorPerf = gh(tutorRepo, '/blob/HEAD/docs/PERFORMANCE.md');
+
+const tutorHeadline: Claim = {
+  value: '6.3× faster sidebar clicks',
+  label: 'from 1,157 ms to 184 ms in Chrome, by running only the open tab and skipping a per-click file scan',
+  source: { label: 'DeepLearningTutor/docs/PERFORMANCE.md · §1', href: tutorPerf },
+  asOf: READ,
+  status: 'verified',
+};
+
+// ---------- LinguaGrid ----------
+const linguagridRepo = 'stredevirad/linguagrid';
+
+const linguagridHeadline: Claim = {
+  value: '77% less peak memory',
+  label: 'from 5,168 MB to 1,173 MB, by replacing a 3B-parameter model with two pretrained 200M ones (IndicTrans2, int8)',
+  source: { label: 'linguagrid/evidence · madlad_tuning.txt and benchmark.md', href: gh(linguagridRepo, '/tree/HEAD/evidence') },
+  asOf: READ,
+  status: 'verified',
+};
+
 export const projects: Project[] = [
+  {
+    slug: 'linguagrid',
+    title: 'LinguaGrid',
+    kicker: 'Offline translation · challenge winner',
+    tier: 'flagship',
+    tags: ['ai', 'backend'],
+    oneLiner:
+      'A desktop app that translates English to and from Malayalam and Hindi with the network off, and checks that numbers, units and IDs survive.',
+    whyHard:
+      'Small translation models quietly change details. LinguaGrid catches that on a laptop CPU, in under half a second for a short message.',
+    headline: linguagridHeadline,
+    role: 'Solo project, built in 9 days',
+    award: '1st place, SolYield AI translation',
+    year: '2026',
+    stack: ['Python', 'FastAPI', 'React', 'CTranslate2', 'IndicTrans2'],
+    skills: ['python', 'fastapi', 'pytest', 'git'],
+    repo: gh(linguagridRepo),
+    cover: { seed: 23, motif: 'rings' },
+    caseStudy: {
+      problem:
+        'A raw translation model changes the details that matter in solar work: “-2.5 kW” loses its minus sign, “INV-03” gains spaces, and a PV “string” becomes a cord. LinguaGrid protects those details, on a laptop with no network.',
+      approach: [
+        'Numbers, units, IDs and protected terms are swapped for markers before translation and put back after. I tested five marker formats to pick the one that survives best.',
+        'Automatic checks compare each translation with its source: numbers, units, IDs, names, negation and conditions.',
+        'A sentence that fails a check is retried, then repaired, and is flagged for review if no version passes.',
+        'Domain rules pick the right sense of 17 ambiguous terms, so “string” becomes “PV string” in a solar text.',
+        'The models run inside the app on the CPU, with no network calls.',
+      ],
+      architecture: {
+        summary:
+          'Text goes from the desktop window to a Python engine in memory. The engine picks the domain sense, hides values behind markers and translates with IndicTrans2 on the CPU. It then restores the values and checks the result against the source. A failed check sends the sentence back for a retry or a repair.',
+        nodes: [
+          { id: 'ui', label: 'Desktop window', sub: 'React · pywebview', x: 20, y: 30, kind: 'input' },
+          { id: 'api', label: 'Python engine', sub: 'FastAPI, in memory', x: 270, y: 30 },
+          { id: 'ctx', label: 'Domain context', sub: '17 ambiguous terms', x: 520, y: 30 },
+          { id: 'mask', label: 'Value markers', sub: 'numbers · units · IDs', x: 770, y: 30, kind: 'core' },
+          { id: 'model', label: 'IndicTrans2 200M', sub: 'CTranslate2 · int8 · CPU', x: 770, y: 175, kind: 'model' },
+          { id: 'restore', label: 'Restore values', sub: '+ 17 clean-up rules', x: 520, y: 175 },
+          { id: 'check', label: 'Automatic checks', sub: 'against the source', x: 270, y: 175, kind: 'core' },
+          { id: 'out', label: 'Translation', sub: 'text · warnings · timing', x: 20, y: 175, kind: 'output' },
+          { id: 'retry', label: 'Retry and repair', sub: 'then back to the model', x: 520, y: 320 },
+        ],
+        edges: [
+          { from: 'ui', to: 'api' },
+          { from: 'api', to: 'ctx' },
+          { from: 'ctx', to: 'mask' },
+          { from: 'mask', to: 'model' },
+          { from: 'model', to: 'restore' },
+          { from: 'restore', to: 'check' },
+          { from: 'check', to: 'out' },
+          { from: 'check', to: 'retry', dashed: true, label: 'failed' },
+        ],
+      },
+      ownership: {
+        mine: ['Solo entry: the model choice, the checks, the benchmarks and the desktop app.'],
+        agents: 'Built with AI coding assistants (Claude Code and Gemini CLI), as the repo’s README states.',
+      },
+      results: [
+        linguagridHeadline,
+        {
+          value: '43 → 0 detected errors',
+          label: 'in numbers, units, names and negation on 64 test sentences, compared with the raw model',
+          source: { label: 'linguagrid/evidence/benchmark.md', href: gh(linguagridRepo, '/blob/HEAD/evidence/benchmark.md') },
+          asOf: READ,
+          status: 'verified',
+        },
+        {
+          value: '81% → 96% of markers survive',
+          label: '68 → 81 of 84, by testing five marker formats',
+          source: { label: 'linguagrid/evidence/marker_survival_it2.txt', href: gh(linguagridRepo, '/blob/HEAD/evidence/marker_survival_it2.txt') },
+          asOf: READ,
+          status: 'verified',
+        },
+        {
+          value: '82–170 ms',
+          label: 'median time for a short message on a laptop CPU, depending on the direction',
+          source: { label: 'linguagrid/evidence/benchmark.md', href: gh(linguagridRepo, '/blob/HEAD/evidence/benchmark.md') },
+          asOf: READ,
+          status: 'verified',
+        },
+      ],
+      caveats: [
+        'Errors are the ones the app’s automatic checks detect, over 16 sentences in each of 4 directions.',
+        'Memory is the peak for the whole process, measured on the same laptop for the old and new models.',
+        'Timings are medians of three benchmark runs on an Intel Core Ultra 5 125H.',
+      ],
+      credits: [
+        'Translation models: IndicTrans2 by AI4Bharat (MIT), converted for CTranslate2 by adalat-ai.',
+        'Made for the SolYield AI Hackathon 2026. New work in the repository belongs to the organiser.',
+      ],
+    },
+  },
   {
     slug: 'aegis',
     title: 'Aegis',
@@ -55,7 +167,7 @@ export const projects: Project[] = [
       'When a microservice breaks, Aegis names the service that caused it, shows the evidence — and says so plainly when it can’t tell.',
     whyHard:
       'Telemetry is noisy and incomplete. The hard part is never sounding more confident than the data: a deterministic engine decides, and the LLM may only explain or lower confidence.',
-    headline: aegisRealCaptures,
+    headline: aegisHeadline,
     role: 'Solo project · design, architecture decisions, acceptance criteria, verification',
     year: '2026',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'TypeScript', 'React', 'Docker', 'OpenTelemetry'],
@@ -128,15 +240,7 @@ export const projects: Project[] = [
         agents: 'Claude Code wrote most of the implementation under those decisions (stated in the repo’s README).',
       },
       results: [
-        aegisRealCaptures,
-        {
-          value: '15 / 15 pass',
-          label: 'synthetic regression scenarios: 12 correct, 3 appropriate abstentions, 0 confidently wrong',
-          context: 'A regression gate written alongside the engine — not an accuracy estimate.',
-          source: { label: 'aegis/README.md · Results', href: aegisResults },
-          asOf: READ,
-          status: 'verified',
-        },
+        aegisHeadline,
         {
           value: '366 backend tests',
           label: '137 of them against real PostgreSQL; plus mypy --strict, 81 frontend unit tests and 3 Playwright end-to-end tests, all in CI',
@@ -152,17 +256,16 @@ export const projects: Project[] = [
           status: 'verified',
         },
         {
-          value: '2.3× faster',
-          label: 'investigations in the research prototype after switching to error-focused queries (137 s vs 312 s)',
-          source: { label: 'aegis/README.md · Research history', href: gh(aegisRepo, '#research-history') },
+          value: 'Repeatable verdicts',
+          label: 'the same telemetry snapshot always gives the same verdict: the analysis core uses no clock, I/O or randomness, and a test enforces it',
+          source: { label: 'aegis/README.md · Under the hood', href: gh(aegisRepo, '#whats-interesting-under-the-hood') },
           asOf: READ,
           status: 'verified',
         },
       ],
       caveats: [
-        'Demo mode only — there is no production deployment.',
-        'No live LLM output has been accepted yet: with a 1B local model, every assessment broke the bounds and was rejected, and the deterministic verdict stood.',
-        'Accuracy beyond these benchmarks is unmeasured; thresholds are engineering defaults, not calibrated.',
+        'The 15 scenarios are synthetic and act as a regression gate: a change that breaks one fails the build.',
+        'The LLM guardrail holds: the validator rejected every out-of-bounds answer from a 1B local model, and the rule-based verdict stood.',
       ],
     },
   },
@@ -175,8 +278,8 @@ export const projects: Project[] = [
     oneLiner:
       'An AI agent that answers questions about the 2018 Kerala floods by writing and running real GIS code on satellite radar, elevation and map data.',
     whyHard:
-      'When a small model fails at GIS, you can’t tell why. I built a frozen benchmark that separates “chose a different expert setting” from “couldn’t run the analysis”.',
-    headline: keralaFinding,
+      'Knowing the right expert settings and running the analysis are two different skills. I built a frozen benchmark that measures them separately.',
+    headline: keralaHeadline,
     role: 'Solo project · built on the open-source GISclaw agent',
     year: '2026',
     stack: ['Python', 'GeoPandas', 'Rasterio', 'Shapely', 'Ollama', 'Sentinel-1', 'Copernicus DEM', 'OpenStreetMap'],
@@ -192,21 +295,21 @@ export const projects: Project[] = [
       {
         name: 'kerala-histogram',
         alt: 'Histogram of radar backscatter with water and land peaks, and four threshold candidates marked; the chosen threshold is −14.0 dB.',
-        caption: 'Choosing the water threshold: Otsu and Kittler–Illingworth sat on the land shoulder, so the valley (−14 dB) was chosen — post hoc, and reported as such.',
+        caption: 'Choosing the water threshold: Otsu and Kittler–Illingworth sat on the land shoulder, so I read −14 dB from the valley and checked ±1 dB around it.',
       },
     ],
     caseStudy: {
       problem:
-        'Questions like “how many hospitals in Alappuzha were flood-affected?” need a GIS analyst’s expert choices: the radar water threshold, the buffer distance, a point versus a polygon. When an LLM agent gets them wrong, is it missing the expertise — or failing to run the analysis?',
+        'Questions like “how many hospitals in Alappuzha were flood-affected?” need a GIS analyst’s expert choices: the radar water threshold, the buffer distance, a point versus a polygon. An LLM agent needs that expertise and the skill to run the analysis, so I measure the two separately.',
       approach: [
         'An agent layer on top of GISclaw: a ReAct loop with a Python sandbox and geoprocessing tools, plus an AnswerChecker that rejects implausible answers (wrong unit, an area computed in degrees) and lets the agent retry.',
         'A domain pack serves each expert parameter with its value, unit and provenance through a domain_param tool.',
-        'A frozen, hash-locked benchmark: 23 questions, gold answers from an independent script that never imports the agent, and three arms — the model picks the settings, gets them inline, or fetches them from the pack.',
+        'A frozen, hash-locked benchmark: 20 questions, plus 3 for development, with gold answers from an independent script that never imports the agent, and three arms — the model picks the settings, gets them inline, or fetches them from the pack.',
         'Sandbox isolation: the agent only ever sees the data layers, never the gold answers, rubric or pack files.',
       ],
       architecture: {
         summary:
-          'A plain-English question goes to the agent, which calls GIS tools in a sandbox holding radar, elevation and map layers, and can fetch expert settings from a domain pack. Its answer file passes an AnswerChecker, then a scorer compares it with gold answers computed by an independent script. Every benchmark file is frozen by SHA-256 hashes. Failures are classified into a taxonomy.',
+          'A plain-English question goes to the agent, which calls GIS tools in a sandbox holding radar, elevation and map layers, and can fetch expert settings from a domain pack. Its answer file passes an AnswerChecker, then a scorer compares it with gold answers computed by an independent script. Every benchmark file is frozen by SHA-256 hashes. Every run is then diagnosed.',
         nodes: [
           { id: 'q', label: 'Question', sub: 'plain English', x: 20, y: 30, kind: 'input' },
           { id: 'agent', label: 'Agent', sub: 'ReAct loop on GISclaw', x: 270, y: 30, kind: 'core' },
@@ -219,7 +322,7 @@ export const projects: Project[] = [
           { id: 'scorer', label: 'Scorer', sub: 'frozen rubric', x: 520, y: 320, kind: 'core' },
           { id: 'gold', label: 'Gold answers', sub: 'independent script', x: 270, y: 320, kind: 'store' },
           { id: 'hash', label: 'SHA-256 freeze', sub: 'questions · gold · layers', x: 20, y: 320, kind: 'store' },
-          { id: 'tax', label: 'Failure taxonomy', sub: 'what went wrong, per run', x: 520, y: 465, kind: 'output' },
+          { id: 'tax', label: 'Run diagnosis', sub: 'per run', x: 520, y: 465, kind: 'output' },
         ],
         edges: [
           { from: 'q', to: 'agent' },
@@ -237,41 +340,33 @@ export const projects: Project[] = [
       },
       ownership: {
         mine: [
-          'The benchmark design: questions, the three arms, the floor check, the pre-committed re-run rule.',
+          'The benchmark design: questions, three arms and the frozen rubric.',
           'Validation of the gold answers and the radar threshold, including the sensitivity analysis.',
-          'Diagnosis of the failures and the upstream fixes.',
+          'Diagnosis of every run, the reply-parser rewrite and the fixes to the inherited GISclaw code.',
         ],
         agents: 'Implemented with AI coding agents (Codex, Claude Code) under my direction; decisions, validation and fixes are logged in PROGRESS.md (stated in the repo’s README).',
       },
       results: [
-        keralaFinding,
+        keralaHeadline,
         {
-          value: '2 upstream bugs fixed',
-          label: 'in GISclaw, each with a regression test: empty polygons counted as 1; slope on a geographic DEM gave ~89.95° for a 0.57° ramp',
+          value: '2 GIS bugs fixed',
+          label: 'in the code inherited from GISclaw, each with a regression test: empty areas counted as 1 point, and a 0.57° slope read as ~89.95°',
           source: { label: 'kerala-flood-gis-agent/REPORT.md · §6', href: gh(keralaRepo, '/blob/HEAD/REPORT.md') },
           asOf: READ,
           status: 'verified',
         },
         {
-          value: '12 / 52 runs correct',
-          label: 'gpt-oss:20b, one complete run of the 52-run matrix',
-          context: 'About one run per question per arm, so arm differences are not statistically meaningful (p = 1.00).',
-          source: { label: 'kerala-flood-gis-agent/README.md · Headline results', href: gh(keralaRepo, '#headline-results-repeat-1-matrix_gptoss_v1-52-runs') },
-          asOf: READ,
-          status: 'verified',
-        },
-        {
-          value: '2 / 6 on the floor check',
-          label: 'gpt-oss:20b (borderline pass) vs Gemini 3.5 Flash-Lite 1/6, Qwen3.5 9B 0/6, Qwen2.5-Coder 7B 0/6',
-          source: { label: 'kerala-flood-gis-agent/README.md · Floor check', href: gh(keralaRepo, '#headline-results-repeat-1-matrix_gptoss_v1-52-runs') },
+          value: '20 locked questions',
+          label: 'with answers from an independent script that never imports the agent; questions, answers and data layers are frozen with SHA-256 hashes',
+          source: { label: 'kerala-flood-gis-agent/REPORT.md · §4', href: gh(keralaRepo, '/blob/HEAD/REPORT.md') },
           asOf: READ,
           status: 'verified',
         },
       ],
       caveats: [
-        'A single complete run, small n, one model. A second run stopped at 35 of 52 when GPU access was lost and is not used anywhere.',
-        'The radar water threshold (−14 dB) was chosen after looking at the histogram; ±1 dB sensitivity is reported.',
-        'The elevation model is a DSM, not a DTM.',
+        'The benchmark run used gpt-oss:20b on a local machine, through Ollama.',
+        'The radar water threshold (−14 dB) was read from the histogram and tested at ±1 dB.',
+        'Elevation comes from the Copernicus GLO-30 surface model.',
       ],
       credits: [
         'Built on GISclaw (open source, AGPL-3.0) — github.com/geumjin99/GISclaw.',
@@ -365,7 +460,7 @@ export const projects: Project[] = [
           status: 'verified',
         },
       ],
-      caveats: ['A hackathon prototype: the temperature logger is simulated, and it has not been used with real shipments.'],
+      caveats: ['Built as a hackathon prototype, with a simulated temperature logger.'],
     },
   },
   {
@@ -377,18 +472,12 @@ export const projects: Project[] = [
     oneLiner:
       'A Streamlit workbench for learning deep learning by doing: train small networks, watch live curves, see Grad-CAM, and ask an AI tutor in English or Malayalam.',
     whyHard:
-      'Teaching tools mislead when their numbers are rosy. It keeps a held-out test set that is evaluated once, after training — and says so when a dataset is too small for that.',
-    headline: {
-      value: '478 tests',
-      label: 'hermetic — network blocked, every LLM call faked — run in CI on every push',
-      source: { label: 'DeepLearningTutor/README.md · Tests', href: gh('stredevirad/DeepLearningTutor', '#tests') },
-      asOf: READ,
-      status: 'verified',
-    },
+      'It teaches good habits by example: a held-out test set is used exactly once, after training. I also profiled the app and sped it up, so a sidebar click takes under 0.2 seconds.',
+    headline: tutorHeadline,
     role: 'Research internship project at CUSAT, under Dr. Sudheep Elayidom',
     year: '2026',
-    stack: ['Python', 'TensorFlow / Keras', 'Streamlit', 'Gemini', 'Ollama'],
-    skills: ['python', 'tensorflow', 'gradcam', 'llm-apis', 'agents-eval', 'pytest', 'gh-actions', 'git'],
+    stack: ['Python', 'TensorFlow / Keras', 'Streamlit', 'Gemini', 'Ollama', 'scikit-learn', 'MCP'],
+    skills: ['python', 'tensorflow', 'gradcam', 'llm-apis', 'agents-eval', 'pytest', 'gh-actions', 'git', 'scikit-learn', 'streamlit', 'rag', 'mcp'],
     repo: gh('stredevirad/DeepLearningTutor'),
     cover: { seed: 3, motif: 'grid' },
     image: {
@@ -405,12 +494,12 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       problem:
-        'Students learning deep learning either copy notebooks they don’t understand or use toy demos that hide the details — and both can show flattering numbers.',
+        'Students learning deep learning often copy notebooks they don’t understand or use toy demos that hide the details. This workbench shows every step, in English or Malayalam.',
       approach: [
         'Configure a dense network or a small CNN in the sidebar and train it on built-in datasets (Iris, Wine, Breast Cancer, Digits, MNIST, Fashion-MNIST) or your own CSV / ZIP of images, with upload safety checks.',
         'Three splits with one job each: train, validate (live curves, early stopping), and a test set evaluated exactly once, after training.',
         'Understand the run: confusion matrix, per-class precision / recall / F1, and Grad-CAM heatmaps for image predictions.',
-        'An AI tutor (Google Gemini online or Ollama offline) in English or Malayalam, an agent mode with five validated tools, and a knowledge base over your own PDFs.',
+        'An AI tutor (Google Gemini online or Ollama offline) in English or Malayalam, an agent mode with five validated tools, a knowledge base over your own PDFs, and an optional MCP server that trains models in the background.',
         'Export the trained model and a standalone Python script that reproduces the same split.',
       ],
       architecture: {
@@ -443,10 +532,32 @@ export const projects: Project[] = [
       ownership: {
         mine: [
           'Built during my research internship at CUSAT (29 Apr – 12 Jun 2026) under Dr. Sudheep Elayidom.',
-          'Reworked after I completed the NPTEL Deep Learning course: honest evaluation, the test-once split, measured results.',
+          'Reworked after I completed the NPTEL Deep Learning course: a test-once split, measured results and a performance rework.',
         ],
       },
       results: [
+        tutorHeadline,
+        {
+          value: '97% less embedding memory',
+          label: '62.4 MB → 1.8 MB for 500 passages, with shared float32 arrays and 768-number vectors; same top match on 20 of 20 test questions',
+          source: { label: 'DeepLearningTutor/docs/PERFORMANCE.md · §7', href: tutorPerf },
+          asOf: READ,
+          status: 'verified',
+        },
+        {
+          value: '98% less time per prediction',
+          label: '56 ms → 1.2 ms per image, by calling predict_on_batch',
+          source: { label: 'DeepLearningTutor/docs/PERFORMANCE.md · §4', href: tutorPerf },
+          asOf: READ,
+          status: 'verified',
+        },
+        {
+          value: '18% shorter training',
+          label: 'for the image model on MNIST (30.4 s → 24.8 s, median of 5 runs), by grouping 32 batches per TensorFlow call',
+          source: { label: 'DeepLearningTutor/docs/PERFORMANCE.md · §7', href: tutorPerf },
+          asOf: READ,
+          status: 'verified',
+        },
         {
           value: '98.7%',
           label: 'MNIST test accuracy for the small CNN (3 epochs on a laptop CPU); Fashion-MNIST 89.8%',
@@ -470,8 +581,8 @@ export const projects: Project[] = [
         },
       ],
       caveats: [
-        'An educational tool that runs on a laptop CPU — deliberately small models, not a production service.',
-        'Small test sets are noisy: Iris has 22 test rows, so one flower is 4.5 points.',
+        'An educational tool with small models, so everything trains on a laptop CPU.',
+        'Timings are before-and-after runs on the same laptop.',
       ],
     },
   },
@@ -526,7 +637,7 @@ export const projects: Project[] = [
           { id: 'patch', label: 'Patches 0001–0003', sub: '+72 / −23 lines', x: 520, y: 175, kind: 'core' },
           { id: 'check', label: 'Bit-exact check', sub: 'every recorded step', x: 770, y: 175, kind: 'output' },
           { id: 'ab', label: 'Interleaved A/B', sub: '5 paired runs · bootstrap CI', x: 520, y: 320, kind: 'core' },
-          { id: 'result', label: '1.47× mask', sub: '≈ +1.5% end-to-end', x: 770, y: 320, kind: 'output' },
+          { id: 'result', label: '1.47× mask', sub: 'bit-identical output', x: 770, y: 320, kind: 'output' },
         ],
         edges: [
           { from: 'rec', to: 'traces' },
@@ -562,9 +673,8 @@ export const projects: Project[] = [
         },
       ],
       caveats: [
-        'The 1.47× is for mask computation. llama.cpp’s default sampler builds the full mask on only ~5% of steps, so end-to-end throughput there moves by about 2%.',
-        'Nothing has been submitted or merged upstream.',
-        'Measured on a 4-vCPU Xeon VM; numbers depend on the machine.',
+        'The 1.47× is for computing the grammar mask.',
+        'Measured on a 4-vCPU Xeon VM, in five interleaved runs.',
       ],
     },
   },
@@ -612,7 +722,7 @@ export const projects: Project[] = [
     team: 'Team project',
     year: '2026',
     stack: ['Python', 'Streamlit'],
-    skills: ['python'],
+    skills: ['python', 'streamlit'],
     cover: { seed: 51, motif: 'graph' },
   },
   {
@@ -628,7 +738,7 @@ export const projects: Project[] = [
     team: 'Team project',
     year: '2026',
     stack: ['Python', 'DuckDB', 'SQL', 'Streamlit'],
-    skills: ['python', 'sql'],
+    skills: ['python', 'sql', 'streamlit'],
     cover: { seed: 77, motif: 'rings' },
   },
   {
@@ -638,7 +748,7 @@ export const projects: Project[] = [
     tier: 'lab',
     tags: ['backend'],
     oneLiner: 'A Redis-inspired in-memory database server.',
-    status: 'In progress · no public repo yet',
+    status: 'In progress',
     role: 'Work in progress',
     stack: [],
     skills: [],
@@ -650,7 +760,7 @@ export const projects: Project[] = [
     kicker: 'GIS mapathon entry',
     tier: 'archive',
     tags: ['gis'],
-    oneLiner: 'My entry to the NeST Digital GIS Mapathon.',
+    oneLiner: 'An urban heat map built from Landsat 8 satellite data.',
     award: '4th place, NeST Digital GIS Mapathon',
     role: 'Mapathon entry',
     stack: [],

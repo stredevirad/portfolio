@@ -29,15 +29,15 @@ export const site = {
   heroEmphasis: 'I don’t know.',
   heroGloss: 'Systems that show their evidence — or refuse to guess when it’s thin.',
   intro:
-    'I’m an AI & Data Science undergrad at RSET in Kochi. I build LLM agents, evaluation pipelines and well-tested Python backends.',
-  availability: 'Open to internships and roles in AI & software engineering.',
+    'I’m an AI & Data Science student at RSET in Kochi, graduating in 2028. I build Python backends and LLM apps, and I fix bugs in open-source tools.',
+  availability: 'Available from May 2027 for software and AI internships and roles.',
   howIWork:
     'I design, specify and verify. AI coding agents write much of the implementation; acceptance criteria, strict types, tests and CI decide what ships. Each case study says exactly what I owned.',
 
   metaTitle: 'Joshua Herbert Japheth — AI & Python engineer',
   metaDescription:
-    'Joshua Herbert Japheth, AI & Python engineer in Kochi, India. LLM agents, evaluation pipelines and tested Python backends that show their evidence or refuse to guess.',
-  lastVerified: '2026-11-21',
+    'Joshua Herbert Japheth, AI & Python engineer in Kochi, India. Python backends, LLM apps and merged open-source fixes. Available from May 2027.',
+  lastVerified: '2026-12-26',
 } as const;
 
 export const principles = [
@@ -54,12 +54,13 @@ export const principles = [
   {
     n: '03',
     title: 'Measure, then claim.',
-    body: 'Freeze the benchmark, report the misses, publish the caveats. The numbers on this site link to where they came from.',
+    body: 'Freeze the benchmark, run it, then publish the number with its source. The numbers on this site link to where they came from.',
   },
 ] as const;
 
 export const nav = [
   { id: 'work', label: 'Work' },
+  { id: 'open-source', label: 'Open source' },
   { id: 'experience', label: 'Experience' },
   { id: 'achievements', label: 'Awards' },
   { id: 'skills', label: 'Skills' },
