@@ -4,12 +4,12 @@ import { nav, site } from '../content/site';
 import { caseStudies } from '../content/projects';
 import { useRouter } from '../lib/router';
 import { closeOverlay, openOverlay } from '../lib/ui';
-import { getPrefs, setPref } from '../lib/prefs';
+import { getPrefs } from '../lib/prefs';
 import { copyText } from '../lib/clipboard';
 import { withBase } from '../lib/base';
 import { sfx } from '../lib/audio';
 import { scrollTo } from '../lib/smooth';
-import { setRecruiter, setSound, switchTheme } from '../components/Toggles';
+import { setMotion, setRecruiter, setSound, switchTheme } from '../components/Toggles';
 
 interface Cmd {
   id: string;
@@ -46,7 +46,7 @@ export default function CommandPalette() {
       { id: 'go-resume', group: 'Go to', label: 'Resume page', keywords: 'cv', run: () => navigate('/resume/') },
       ...caseStudies.map((c) => ({ id: `cs-${c.slug}`, group: 'Case studies' as const, label: c.title, hint: c.kicker, keywords: c.tags.join(' '), run: () => navigate(`/work/${c.slug}/`) })),
       { id: 'theme', group: 'Preferences', label: `Switch to ${p.theme === 'dark' ? 'light' : 'dark'} theme`, keywords: 'theme dark light mode colour color', run: () => switchTheme(p.theme === 'dark' ? 'light' : 'dark') },
-      { id: 'motion', group: 'Preferences', label: p.motion === 'full' ? 'Reduce motion' : 'Turn full motion on', keywords: 'animation motion reduce', run: () => setPref('motion', p.motion === 'full' ? 'reduced' : 'full') },
+      { id: 'motion', group: 'Preferences', label: p.motion === 'full' ? 'Reduce motion' : 'Turn full motion on', keywords: 'animation motion reduce', run: () => setMotion(p.motion === 'full' ? 'reduced' : 'full') },
       { id: 'sound', group: 'Preferences', label: p.sound ? 'Turn sound off' : 'Turn sound on', keywords: 'audio sound mute', run: () => setSound(!p.sound) },
       { id: 'recruiter', group: 'Preferences', label: p.recruiter ? 'Exit recruiter mode' : 'Recruiter mode', hint: 'plain, fast, printable', keywords: 'resume plain print simple', run: () => setRecruiter(!p.recruiter) },
       { id: 'copy', group: 'Actions', label: 'Copy email address', hint: site.email, keywords: 'email contact mail', run: () => void copyText(site.email, 'Email copied') },

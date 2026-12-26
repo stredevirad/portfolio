@@ -13,6 +13,7 @@ import { sfx } from '../lib/audio';
 import { Picture, Cover } from '../components/Media';
 import { withBase } from '../lib/base';
 import { scrollTo } from '../lib/smooth';
+import { hasFinePointer } from '../lib/device';
 
 function FlagshipCard({ p, index }: { p: Project; index: number }) {
   const onNav = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -74,23 +75,44 @@ export function WorkReel() {
     (late) => {
       revealIn(ref.current, late);
       if (!motionAllowed() || !ref.current || !track.current) return;
-      const { gsap } = ensureGsap();
+      const { gsap, ScrollTrigger } = ensureGsap();
       const section = ref.current;
       const tr = track.current;
 
-      // Hover distortion on card images (one shared SVG filter).
+      // Hover distortion on card images (one shared SVG filter). The filter is only applied while it plays, and never
+      // when a card merely slides under a resting pointer during a scroll.
       const disp = document.querySelector('#distort feDisplacementMap');
       const onEnter = (e: Event) => {
         const t = e.target as HTMLElement;
-        if (!t.classList?.contains('pcard') || !disp) return;
+        if (!t.classList?.contains('pcard') || !disp || ScrollTrigger.isScrolling()) return;
         sfx('hover');
-        gsap.fromTo(disp, { attr: { scale: 0 } }, { attr: { scale: 26 }, duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: true });
+        section.querySelectorAll<HTMLElement>('.pcard[data-distort]').forEach((c) => delete c.dataset.distort);
+        t.dataset.distort = '1';
+        gsap.fromTo(
+          disp,
+          { attr: { scale: 0 } },
+          { attr: { scale: 26 }, duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: true, onComplete: () => void delete t.dataset.distort },
+        );
       };
       section.addEventListener('pointerenter', onEnter, true);
 
       const mm = gsap.matchMedia();
       mm.add(reelQuery, () => {
         section.dataset.pinned = '1';
+        // One screen is all a pinned section gets. If the content is taller (odd window shapes, large text settings),
+        // fall back to the normal vertical list rather than cutting the cards off.
+        const fits = () => {
+          const pad = getComputedStyle(section);
+          const parts = [...section.children].reduce((h, c) => {
+            const m = getComputedStyle(c);
+            return h + (c as HTMLElement).offsetHeight + parseFloat(m.marginTop) + parseFloat(m.marginBottom);
+          }, 0);
+          return parts + parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom) <= window.innerHeight + 1;
+        };
+        if (!fits()) {
+          delete section.dataset.pinned;
+          return;
+        }
         const dist = () => Math.max(0, tr.scrollWidth - window.innerWidth);
         const tween = gsap.to(tr, {
           x: () => -dist(),
@@ -98,11 +120,12 @@ export function WorkReel() {
           scrollTrigger: {
             trigger: section,
             pin: true,
-            scrub: 0.8,
+            // With a mouse, Lenis already smooths the scroll; a second smoothing here made the cards trail behind it.
+            scrub: hasFinePointer() ? true : 0.4,
             start: 'top top',
             end: () => `+=${dist()}`,
             invalidateOnRefresh: true,
-            anticipatePin: 1,
+            anticipatePin: hasFinePointer() ? 0 : 1,
             onUpdate: (self) => {
               if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
             },
@@ -125,6 +148,7 @@ export function WorkReel() {
       });
       return () => {
         section.removeEventListener('pointerenter', onEnter, true);
+        section.querySelectorAll<HTMLElement>('.pcard[data-distort]').forEach((c) => delete c.dataset.distort);
         mm.revert();
       };
     },
@@ -139,7 +163,8 @@ export function WorkReel() {
           <p className="eyebrow" data-reveal>
             02 — Selected work
           </p>
-          <h2 className="h-section" id="work-title" data-split data-vel>
+          {/* data-reveal, not data-split: split lines would keep the old line breaks when the pinned layout puts this on one line. */}
+          <h2 className="h-section" id="work-title" data-reveal data-vel>
             Four projects, evidence attached.
           </h2>
         </div>

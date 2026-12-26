@@ -1,10 +1,10 @@
 // Theme / Motion / Sound / Recruiter toggles. Each persists in localStorage (see lib/prefs.ts).
 import type { MouseEvent } from 'react';
 import { setPref, usePrefs, getPrefs } from '../lib/prefs';
-import type { Theme } from '../lib/prefs';
+import type { Motion, Theme } from '../lib/prefs';
 import { sfx, setHum } from '../lib/audio';
 import { IconMoon, IconMotion, IconSoundOff, IconSoundOn, IconStill, IconSun } from './Icons';
-import { scrollTo } from '../lib/smooth';
+import { holdPlace, scrollTo } from '../lib/smooth';
 
 type VT = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
 
@@ -30,6 +30,11 @@ export function switchTheme(next: Theme, x?: number, y?: number): void {
     .catch(() => {
       /* transition skipped */
     });
+}
+
+/** Switches motion without moving the visitor to another part of the page. */
+export function setMotion(next: Motion): void {
+  holdPlace(() => setPref('motion', next));
 }
 
 export function setSound(on: boolean): void {
@@ -75,7 +80,7 @@ export function Toggles({ variant = 'bar' }: { variant?: 'bar' | 'menu' }) {
       title={p.motion === 'reduced' ? 'Motion: reduced' : 'Motion: full'}
       data-magnetic
       onClick={() => {
-        setPref('motion', p.motion === 'full' ? 'reduced' : 'full');
+        setMotion(p.motion === 'full' ? 'reduced' : 'full');
         sfx('toggle');
       }}
     >

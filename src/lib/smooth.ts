@@ -30,6 +30,7 @@ export function stopSmooth(): void {
   wanted = false;
   if (!lenis) return;
   coreGsap().ticker.remove(raf);
+  coreGsap().ticker.lagSmoothing(500, 33);
   lenis.destroy();
   lenis = null;
 }
@@ -61,4 +62,43 @@ export function scrollTo(target: string | number, opts: { immediate?: boolean } 
   const behavior: ScrollBehavior = opts.immediate || reduced ? 'auto' : 'smooth';
   if (el) el.scrollIntoView({ behavior, block: 'start' });
   else window.scrollTo({ top: typeof target === 'number' ? target : 0, behavior });
+}
+
+/**
+ * Runs `change` and keeps the section the visitor is looking at in place while the page settles. Switching motion on or
+ * off pins or unpins the work reel, which changes the page height by several screens above most sections.
+ * Stops at once when the visitor scrolls, or after `ms`.
+ */
+export function holdPlace(change: () => void, ms = 2600): void {
+  const mid = window.innerHeight / 2;
+  const section = [...document.querySelectorAll<HTMLElement>('main section[id]')].find((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top <= mid && r.bottom > mid;
+  });
+  if (!section) {
+    change();
+    return;
+  }
+  // The reel itself changes shape, so only its top can be kept.
+  const top = section.id === 'work' ? 0 : section.getBoundingClientRect().top;
+  const until = performance.now() + ms;
+  let active = true;
+  const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+  const stop = () => {
+    active = false;
+    events.forEach((e) => window.removeEventListener(e, stop, true));
+  };
+  change();
+  events.forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
+  const step = () => {
+    if (!active) return;
+    if (performance.now() > until || !section.isConnected) {
+      stop();
+      return;
+    }
+    const off = section.getBoundingClientRect().top - top;
+    if (Math.abs(off) > 1) scrollTo(window.scrollY + off, { immediate: true });
+    requestAnimationFrame(step);
+  };
+  step();
 }

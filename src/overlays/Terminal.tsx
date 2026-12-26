@@ -6,10 +6,10 @@ import { projects, caseStudies } from '../content/projects';
 import { skillGroups } from '../content/skills';
 import { useRouter } from '../lib/router';
 import { closeOverlay, triggerUnlock } from '../lib/ui';
-import { getPrefs, setPref } from '../lib/prefs';
+import { getPrefs } from '../lib/prefs';
 import { isHiddenWord } from '../lib/keys';
 import { sfx } from '../lib/audio';
-import { setSound, switchTheme } from '../components/Toggles';
+import { setMotion, setSound, switchTheme } from '../components/Toggles';
 import { copyText } from '../lib/clipboard';
 
 interface Line {
@@ -152,7 +152,7 @@ export default function Terminal() {
         break;
       case 'motion':
         if (arg === 'full' || arg === 'reduced') {
-          setPref('motion', arg);
+          setMotion(arg);
           print(`motion → ${arg}`);
         } else print('usage: motion <full|reduced>');
         break;

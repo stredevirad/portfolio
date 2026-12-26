@@ -38,11 +38,12 @@ export function revealIn(scope: HTMLElement | null, late = false): void {
 
   const items = gsap.utils.toArray<HTMLElement>(scope.querySelectorAll('[data-reveal]')).filter((el) => !keep(el));
   if (items.length) {
-    gsap.set(items, { autoAlpha: 0, y: 40 });
+    // opacity, not autoAlpha: `visibility: hidden` would take unrevealed links out of the Tab order.
+    gsap.set(items, { opacity: 0, y: 40 });
     ScrollTrigger.batch(items, {
       start: 'top 92%',
       once: true,
-      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.95, ease: 'expo.out', stagger: 0.08, overwrite: true }),
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.95, ease: 'expo.out', stagger: 0.08, overwrite: true }),
     });
   }
 }

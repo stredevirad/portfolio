@@ -15,4 +15,4 @@ export const motion = {
 export const breakpoints = { sm: 480, md: 768, lg: 1024, xl: 1440 } as const;
 
 /** Media query for layouts that pin the work reel horizontally. */
-export const reelQuery = `(min-width: ${breakpoints.lg}px) and (min-height: 620px)`;
+export const reelQuery = `(min-width: ${breakpoints.lg}px) and (min-height: 660px)`;

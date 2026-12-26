@@ -378,17 +378,55 @@
 .reel__progress {
   display: none;
 }
-@media (min-width: 1024px) and (min-height: 620px) {
+@media (min-width: 1024px) and (min-height: 660px) {
   html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] {
     height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: 5.5rem var(--space-l);
+    padding-block: 4.6rem clamp(0.8rem, 3vh, 2.25rem);
     overflow: hidden;
   }
+  /* Pinned, the section gets exactly one screen: the head is a single line and the type follows the window height.
+     WorkReel.tsx measures the result and leaves the section unpinned if it still doesn't fit. */
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .section__head--split {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-xl);
+    align-items: end;
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .reel__head > div {
+    gap: clamp(0.4rem, 1.4vh, 1rem) !important;
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .h-section {
+    max-width: none;
+    font-size: min(3.4vw, 7vh, 4rem);
+    white-space: nowrap;
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .lede {
+    font-size: min(var(--step-1), 2.5vh);
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .pcard__inner {
+    gap: clamp(1.2rem, 2vw, 2.25rem);
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .pcard__body {
+    gap: clamp(0.35rem, 1.1vh, 0.7rem);
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .pcard__title {
+    font-size: min(var(--step-4), 7vh);
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .pcard__one {
+    font-size: min(var(--step-1), 2.55vh);
+    line-height: 1.34;
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .pcard__why {
+    font-size: min(var(--step-0), 2.15vh);
+    line-height: 1.42;
+  }
+  html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .claim__value {
+    font-size: min(var(--step-2), 3.6vh);
+  }
   html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .reel__head {
-    margin-bottom: var(--space-l);
+    margin-bottom: clamp(0.9rem, 3.4vh, 2.25rem);
   }
   html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .reel__track {
     display: flex;
@@ -398,7 +436,7 @@
     will-change: transform;
   }
   html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .reel__item {
-    width: min(64vw, 980px);
+    width: min(84vw, 1120px);
     flex: none;
   }
   html[data-motion='full']:not([data-recruiter]) .reel[data-pinned='1'] .reel__item--end {
@@ -412,7 +450,7 @@
     display: block;
     position: relative;
     height: 1px;
-    margin: var(--space-l) var(--gutter) 0;
+    margin: clamp(0.8rem, 2.6vh, 2.25rem) var(--gutter) 0;
     background: var(--line);
   }
   .reel__progress span {
@@ -435,8 +473,7 @@
 .pcard__inner {
   display: grid;
   gap: var(--space-m);
-  transform-style: preserve-3d;
-  transition: transform var(--dur-m) var(--ease-out);
+  transform-style: preserve-3d; /* tilted from Cursor.tsx: no CSS transition here, it would lag behind every step */
 }
 .pcard__media {
   position: relative;
@@ -458,7 +495,7 @@
 .pcard:hover .pcard__media svg {
   transform: scale(1.04);
 }
-.pcard:hover .pcard__media img {
+.pcard[data-distort] .pcard__media img {
   filter: url(#distort);
 }
 .pcard__badge {
@@ -636,7 +673,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-m);
   background: var(--bg-elev);
-  transition: border-color var(--dur-s), transform var(--dur-s) var(--ease-out);
+  transition: border-color var(--dur-s); /* moved by GSAP Flip when filtering: no CSS transition on transform */
   min-height: 100%;
 }
 .pitem:hover {

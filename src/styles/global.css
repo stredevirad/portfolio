@@ -659,7 +659,6 @@ html.cursor-on textarea {
   height: 6px;
   margin: -3px 0 0 -3px;
   background: var(--fg);
-  mix-blend-mode: difference;
 }
 .cursor__ring {
   width: 38px;
@@ -711,12 +710,12 @@ html.cursor-on textarea {
 /* ---- Grain ---- */
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: -4%; /* just enough margin for the 3% shifts below */
   z-index: calc(var(--z-cursor) - 1);
   pointer-events: none;
   opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
+  animation: grain 1.2s steps(1) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }

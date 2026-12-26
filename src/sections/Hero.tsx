@@ -107,8 +107,9 @@ export function Hero() {
     if (!html.hasAttribute('data-preload') || !section.current) return;
     const gsap = coreGsap();
     const items = section.current.querySelectorAll('[data-intro]');
-    gsap.set(items, { autoAlpha: 0, y: 28 });
-    const go = () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.07, delay: 0.25 });
+    // opacity, not autoAlpha: hiding a focused link would drop the keyboard focus during the intro.
+    gsap.set(items, { opacity: 0, y: 28 });
+    const go = () => gsap.to(items, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.07, delay: 0.25 });
     window.addEventListener('jhj:preloaded', go, { once: true });
     const failsafe = window.setTimeout(go, 3600);
     return () => {
@@ -127,11 +128,15 @@ export function Hero() {
     let py = -9999;
     const apply = () => {
       raf = 0;
-      chars.forEach((c) => {
+      // All reads before all writes: mixing them forces a new layout for every letter.
+      const weights = chars.map((c) => {
         const r = c.getBoundingClientRect();
         const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
         const k = Math.max(0, 1 - d / 260);
-        c.style.fontWeight = k > 0.01 ? String(Math.round(760 - k * 520)) : '';
+        return k > 0.01 ? String(Math.round((760 - k * 520) / 10) * 10) : '';
+      });
+      chars.forEach((c, i) => {
+        if (c.style.fontWeight !== weights[i]) c.style.fontWeight = weights[i]!;
       });
     };
     const onMove = (e: PointerEvent) => {

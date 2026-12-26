@@ -232,12 +232,15 @@ export function mountHero(canvas: HTMLCanvasElement, container: HTMLElement): He
   // Inputs
   let progressTarget = 0.36;
   let pointerTarget = 0;
+  let visible = true;
   const onScroll = () => {
+    if (!visible) return;
     const r = container.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height * 0.55)));
     progressTarget = 0.36 + p * 0.75;
   };
   const onPointer = (e: PointerEvent) => {
+    if (!visible) return;
     const r = container.getBoundingClientRect();
     const inside = e.clientY >= r.top && e.clientY <= r.bottom;
     pointerTarget = inside ? 1 : 0;
@@ -257,12 +260,13 @@ export function mountHero(canvas: HTMLCanvasElement, container: HTMLElement): He
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-secret'] });
 
   // Loop with pause when offscreen / hidden
-  let visible = true;
   let raf = 0;
   let last = performance.now();
   const io = new IntersectionObserver(([en]) => {
     visible = !!en?.isIntersecting;
-    if (visible) kick();
+    if (!visible) return;
+    onScroll();
+    kick();
   });
   io.observe(container);
   const onVis = () => {

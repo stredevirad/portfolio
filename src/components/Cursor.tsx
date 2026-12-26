@@ -31,13 +31,18 @@ export function Cursor() {
     const dy = gsap.quickTo(dot.current, 'y', { duration: 0.08, ease: 'none' });
     let magnet: HTMLElement | null = null;
     let tilt: HTMLElement | null = null;
-    el.dataset.state = 'hidden';
+    let state = 'hidden';
+    el.dataset.state = state;
+    const setState = (s: string) => {
+      if (s !== state) el.dataset.state = state = s;
+    };
 
+    // `overwrite: 'auto'` everywhere: one tween per element at a time, instead of a new one stacked per mouse move.
     const release = (m: HTMLElement | null) => {
-      if (m) gsap.to(m, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
+      if (m) gsap.to(m, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' });
     };
     const untilt = (t: HTMLElement | null) => {
-      if (t) gsap.to(t, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'power3.out' });
+      if (t) gsap.to(t, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
     };
 
     const onMove = (e: PointerEvent) => {
@@ -51,14 +56,14 @@ export function Cursor() {
       const ctx = target?.closest<HTMLElement>('[data-cursor]');
       const key = ctx?.dataset.cursor;
       if (key && LABELS[key]) {
-        el.dataset.state = 'label';
-        if (label.current) label.current.textContent = LABELS[key] ?? '';
+        setState('label');
+        if (label.current && label.current.textContent !== LABELS[key]) label.current.textContent = LABELS[key] ?? '';
       } else if (target?.closest('a, button, [role="button"], input, label')) {
-        el.dataset.state = 'link';
+        setState('link');
       } else {
-        el.dataset.state = 'default';
+        setState('default');
       }
-      // Magnetic
+      // Magnetic: measured from the element's resting place, not from where the pull has already moved it.
       const m = target?.closest<HTMLElement>('[data-magnetic]') ?? null;
       if (m !== magnet) {
         release(magnet);
@@ -66,25 +71,25 @@ export function Cursor() {
       }
       if (magnet) {
         const r = magnet.getBoundingClientRect();
-        const mx = (e.clientX - (r.left + r.width / 2)) * 0.3;
-        const my = (e.clientY - (r.top + r.height / 2)) * 0.35;
-        gsap.to(magnet, { x: mx, y: my, duration: 0.4, ease: 'power3.out' });
+        const mx = (e.clientX - (r.left + r.width / 2 - Number(gsap.getProperty(magnet, 'x')))) * 0.3;
+        const my = (e.clientY - (r.top + r.height / 2 - Number(gsap.getProperty(magnet, 'y')))) * 0.35;
+        gsap.to(magnet, { x: mx, y: my, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
       }
-      // Tilt
+      // Tilt: measured on the card itself, which doesn't move (the inner layer does).
       const t = target?.closest<HTMLElement>('[data-tilt]') ?? null;
       if (t !== tilt) {
         untilt(tilt);
         tilt = t;
       }
       if (tilt) {
-        const r = tilt.getBoundingClientRect();
+        const r = (tilt.parentElement ?? tilt).getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(tilt, { rotateY: px * 5, rotateX: -py * 5, duration: 0.6, ease: 'power3.out', transformPerspective: 1200 });
+        gsap.to(tilt, { rotateY: px * 5, rotateX: -py * 5, duration: 0.35, ease: 'power2.out', transformPerspective: 1200, overwrite: 'auto' });
       }
     };
     const onLeave = () => {
-      el.dataset.state = 'hidden';
+      setState('hidden');
       release(magnet);
       untilt(tilt);
       magnet = null;

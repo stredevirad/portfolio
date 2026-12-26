@@ -78,11 +78,17 @@ docs/                      facts, open questions, architecture, ADRs, design res
 - Motion tokens (`src/design/tokens.ts`): durations 0.2 / 0.4 / 0.7 / 1.1 / 1.6 s; eases `expo.out`, `power3.inOut`, `back.out(1.4)`.
 - One `gsap.context()` per section via `useGsap()`; everything reverts on unmount. Use `revealIn()` for `[data-split]` / `[data-reveal]`.
 - Reduced motion (OS or toggle) and recruiter mode: no preloader, no Lenis, no pinning, no WebGL, no cursor; content is identical.
+- Everything must survive the motion toggle at any moment. GSAP rewinds tweens on revert, so never read a final value back from the
+  page (take it from the data), and set start styles with `gsap.set()`, not `el.style`, so the revert removes them.
+- An element moved by GSAP has no CSS `transition` on `transform`. Tweens started from pointer events use `overwrite: 'auto'`.
+- Per-frame work touches only what is on screen; read all positions before writing styles.
+- Hide unrevealed content with `opacity`, not `autoAlpha`: `visibility: hidden` takes links out of the Tab order.
+- The pinned work reel gets one screen. Check it at 1366×768 and 1280×720; `WorkReel.tsx` leaves it unpinned if it doesn't fit.
 - Never hide the hero name (LCP) with opacity. The preloader overlays it; the name sits above the overlay.
 
 ## Performance budget (enforced in CI)
 
-Initial JS ≤ 200 KB gzip (currently ~132 KB). The scroll kit (ScrollTrigger, SplitText, Flip, Lenis; 33.5 KB) is a lazy
+Initial JS ≤ 200 KB gzip (currently ~133 KB). The scroll kit (ScrollTrigger, SplitText, Flip, Lenis; 33.5 KB) is a lazy
 chunk primed on first input or idle (after the preloader) — use `coreGsap()` for first-paint animation and `useGsap()` for
 anything scroll-driven; never call `ensureGsap()` outside a `useGsap` callback. three.js is a lazy chunk, loaded only after idle (fine pointers) or first
 interaction (touch), and only if WebGL + capability check + FPS probe pass. DPR ≤ 1.5; loop pauses offscreen/hidden.

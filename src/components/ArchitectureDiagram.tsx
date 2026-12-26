@@ -60,16 +60,17 @@ export function ArchitectureDiagram({ diagram, title }: { diagram: Diagram; titl
       const { gsap } = ensureGsap();
       const svg = ref.current.querySelector('svg');
       if (!svg || (late && onScreen(svg))) return; // already drawn on screen: leave it
-      const edges = svg.querySelectorAll<SVGPathElement>('.diagram__edge');
+      // Solid edges draw themselves; dashed ones keep their CSS dash pattern and fade in. Set through GSAP, so the
+      // context puts the plain, fully drawn line back when motion is turned off.
+      const edges = svg.querySelectorAll<SVGPathElement>('.diagram__edge:not([data-dashed="1"])');
       edges.forEach((p) => {
         const len = p.getTotalLength();
-        p.style.strokeDasharray = p.dataset.dashed === '1' ? '5 6' : `${len}`;
-        if (p.dataset.dashed !== '1') p.style.strokeDashoffset = `${len}`;
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
       const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });
       tl.from(svg.querySelectorAll('.diagram__node'), { autoAlpha: 0, y: 14, duration: 0.6, ease: 'expo.out', stagger: 0.07 })
         .to(edges, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.06 }, 0.3)
-        .from(svg.querySelectorAll('.diagram__arrow, .diagram__edge-label'), { autoAlpha: 0, duration: 0.4, stagger: 0.04 }, 0.8);
+        .from(svg.querySelectorAll('.diagram__arrow, .diagram__edge[data-dashed="1"], .diagram__edge-label'), { autoAlpha: 0, duration: 0.4, stagger: 0.04 }, 0.8);
     },
     [prefs.motion],
   );

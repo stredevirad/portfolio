@@ -116,7 +116,8 @@ function Shell() {
       const gsap = coreGsap();
       let v = 0;
       let cur = 0;
-      let applied = 0;
+      let appliedW = 0;
+      let appliedS = 0;
       const st = ScrollTrigger.create({
         start: 0,
         end: 'max',
@@ -124,24 +125,51 @@ function Shell() {
           v = gsap.utils.clamp(-1, 1, self.getVelocity() / 2600);
         },
       });
+      // Only elements on screen are touched: changing a font weight re-lays out its text, so doing it for every
+      // heading on the page on every frame is what makes scrolling heavy.
+      const seen = new Set<HTMLElement>();
+      const paint = (el: HTMLElement) => {
+        if (el.hasAttribute('data-vel')) {
+          if (appliedW) el.style.setProperty('--vel-wght', String(appliedW));
+          else el.style.removeProperty('--vel-wght');
+        }
+        if (el.hasAttribute('data-skew')) el.style.transform = appliedS ? `skewY(${appliedS}deg)` : '';
+      };
+      const clear = (el: HTMLElement) => {
+        el.style.removeProperty('--vel-wght');
+        if (el.hasAttribute('data-skew')) el.style.transform = '';
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const el = en.target as HTMLElement;
+          if (en.isIntersecting) {
+            seen.add(el);
+            paint(el);
+          } else {
+            seen.delete(el);
+            clear(el);
+          }
+        });
+      });
+      const watched = document.querySelectorAll<HTMLElement>('[data-vel], [data-skew]');
+      watched.forEach((el) => io.observe(el));
       const tick = () => {
         cur += (v - cur) * 0.14;
         v *= 0.9;
-        if (Math.abs(cur) < 0.002) cur = 0;
-        if (cur === applied) return;
-        applied = cur;
-        const w = String(Math.round(-Math.abs(cur) * 360));
-        document.querySelectorAll<HTMLElement>('[data-vel]').forEach((el) => el.style.setProperty('--vel-wght', w));
-        document.querySelectorAll<HTMLElement>('[data-skew]').forEach((el) => {
-          el.style.transform = cur ? `skewY(${(cur * 2.4).toFixed(3)}deg)` : '';
-        });
+        if (Math.abs(cur) < 0.01) cur = 0;
+        const w = -Math.round((Math.abs(cur) * 360) / 30) * 30;
+        const s = Math.round(cur * 2.4 * 10) / 10;
+        if (w === appliedW && s === appliedS) return;
+        appliedW = w;
+        appliedS = s;
+        seen.forEach(paint);
       };
       gsap.ticker.add(tick);
       dispose = () => {
         gsap.ticker.remove(tick);
         st.kill();
-        document.querySelectorAll<HTMLElement>('[data-vel]').forEach((el) => el.style.removeProperty('--vel-wght'));
-        document.querySelectorAll<HTMLElement>('[data-skew]').forEach((el) => (el.style.transform = ''));
+        io.disconnect();
+        watched.forEach(clear);
       };
     });
     return () => {

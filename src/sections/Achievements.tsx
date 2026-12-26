@@ -16,23 +16,34 @@ export function Achievements() {
       revealIn(ref.current, late);
       if (!motionAllowed() || !ref.current) return;
       const { gsap } = ensureGsap();
+      // The final value comes from the data, never from the page: when this effect is torn down (the motion toggle),
+      // GSAP rewinds the tweens to 0, and that rewind must neither show nor be read back as the real value.
+      let live = true;
+      const settle: (() => void)[] = [];
       ref.current.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
         if (late && onScreen(el)) return; // already visible with its final value
         const end = Number(el.dataset.count);
         const num = el.querySelector<HTMLElement>('.award__num');
         if (!num || !Number.isFinite(end)) return;
-        const final = num.textContent ?? '';
+        const show = (v: number) => {
+          if (live) num.textContent = String(Math.round(v));
+        };
+        settle.push(() => (num.textContent = String(end)));
         const o = { v: 0 };
         gsap.to(o, {
           v: end,
           duration: end > 20 ? 1.6 : 1.1,
           ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-          onStart: () => (num.textContent = '0'),
-          onUpdate: () => (num.textContent = String(Math.round(o.v))),
-          onComplete: () => (num.textContent = final),
+          onStart: () => show(0),
+          onUpdate: () => show(o.v),
+          onComplete: () => show(end),
         });
       });
+      return () => {
+        live = false;
+        settle.forEach((fn) => fn());
+      };
     },
     [prefs.motion, prefs.recruiter],
     { defer: true },

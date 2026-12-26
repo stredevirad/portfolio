@@ -123,12 +123,93 @@ test.describe('modes', () => {
     expect(after).not.toBe(before);
   });
 
+  test('the pinned work reel fits the window, so no card is cut off', async ({ browser }) => {
+    for (const viewport of [{ width: 1873, height: 919 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }]) {
+      const ctx = await browser.newContext({ viewport });
+      const page = await ctx.newPage();
+      await page.addInitScript(() => sessionStorage.setItem('jhj:visited', '1'));
+      await page.goto('');
+      await expect(page.locator('#work')).toHaveAttribute('data-pinned', '1', { timeout: 6000 });
+      await page.locator('.pin-spacer').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 40));
+      await page.waitForTimeout(1200);
+      const box = await page.locator('#work').evaluate((el) => {
+        const cards = [...el.querySelectorAll('.pcard__inner')].map((c) => c.getBoundingClientRect().bottom);
+        return { top: el.querySelector('.eyebrow')!.getBoundingClientRect().top, bottom: Math.max(...cards) };
+      });
+      expect(box.top, `heading at ${viewport.width}×${viewport.height}`).toBeGreaterThan(60);
+      expect(box.bottom, `cards at ${viewport.width}×${viewport.height}`).toBeLessThanOrEqual(viewport.height);
+      await ctx.close();
+    }
+  });
+
   test('preloader runs on the first visit only', async ({ page }) => {
     await page.goto('');
     await expect(page.locator('html')).toHaveAttribute('data-preload', '1');
     await expect(page.locator('html')).not.toHaveAttribute('data-preload', '1', { timeout: 5000 });
     await page.reload();
     await expect(page.locator('html')).not.toHaveAttribute('data-preload', '1');
+  });
+});
+
+test.describe('motion toggle leaves the content intact', () => {
+  test('award numbers keep their values', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('jhj:visited', '1'));
+    await page.goto('');
+    await page.waitForLoadState('networkidle');
+    const values = () => page.locator('.award').evaluateAll((els) => els.map((el) => [el.querySelector('.award__num')?.textContent, el.getAttribute('data-count')]));
+    const expectReal = () => expect.poll(async () => (await values()).every(([shown, real]) => shown === real), { timeout: 6000 }).toBe(true);
+    const toggle = page.locator('.toggles').getByRole('button', { name: 'Reduce motion' });
+    await expect(page.locator('#work')).toHaveAttribute('data-pinned', '1', { timeout: 6000 }); // animations are set up
+    await toggle.click();
+    await expectReal();
+    await toggle.click();
+    await page.locator('#achievements').scrollIntoViewIfNeeded();
+    await page.locator('.awards').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300); // mid-count
+    await toggle.dispatchEvent('click');
+    await expectReal();
+    await toggle.dispatchEvent('click');
+    await page.waitForTimeout(2500);
+    await expectReal();
+  });
+
+  test('the visitor stays in the same place', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('jhj:visited', '1'));
+    await page.goto('');
+    await expect(page.locator('#work')).toHaveAttribute('data-pinned', '1', { timeout: 6000 });
+    await page.locator('#achievements').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 120));
+    await page.waitForTimeout(1500);
+    const top = () => page.locator('#achievements').evaluate((el) => el.getBoundingClientRect().top);
+    const before = await top();
+    const toggle = page.locator('.toggles').getByRole('button', { name: 'Reduce motion' });
+    for (let i = 0; i < 2; i++) {
+      await toggle.dispatchEvent('click');
+      await page.waitForTimeout(3000);
+      expect(Math.abs((await top()) - before), i === 0 ? 'motion off' : 'motion on').toBeLessThan(5);
+    }
+    await expect(page.locator('#work')).toHaveAttribute('data-pinned', '1');
+  });
+
+  test('architecture diagram lines stay drawn', async ({ page }) => {
+    await page.goto('work/linguagrid/');
+    await page.waitForLoadState('networkidle');
+    const offsets = () => page.locator('.diagram__edge').evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).strokeDashoffset) || 0));
+    await page.locator('.diagram__svg').scrollIntoViewIfNeeded();
+    await expect.poll(async () => Math.max(...(await offsets())), { timeout: 8000 }).toBeLessThan(1);
+    await page.locator('.toggles').getByRole('button', { name: 'Reduce motion' }).dispatchEvent('click');
+    await page.waitForTimeout(300);
+    expect(Math.max(...(await offsets()))).toBeLessThan(1);
+  });
+
+  test('links that have not scrolled into view yet can be reached with Tab', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('jhj:visited', '1'));
+    await page.goto('');
+    await expect(page.locator('#work')).toHaveAttribute('data-pinned', '1', { timeout: 6000 });
+    await page.waitForTimeout(1500); // below-the-fold sections are set up when idle
+    await page.locator('.reel__end a').focus();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#open-source a').first()).toBeFocused();
+    await expect(page.locator('.oss-item').first()).toHaveCSS('opacity', '1');
   });
 });
 

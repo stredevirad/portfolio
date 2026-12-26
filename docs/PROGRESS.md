@@ -95,3 +95,18 @@ Brief: `JHJportfolio_MASTERPROMPT.md` (git-ignored: private brief, not published
 - Known: the "keyboard: skip link and visible focus" test is timing-dependent (it also failed in 12 of 30 repeats on the
   previous version); CI retries once. The first-visit intro can take focus away from the first link.
 - Next (optional): make that test wait for the intro, and re-run Lighthouse on production after the deploy.
+
+## Animation fixes ✅ (2026-12-26)
+- Reported: the award numbers showed 0. Cause: the motion toggle reverts GSAP tweens, which rewound the counters to 0, and the next
+  setup read that 0 back as the final value. The numbers now come from the data. The architecture diagram lines had the same
+  kind of bug (they disappeared after the toggle).
+- The pinned work reel was taller than the window at common laptop sizes (cards cut by 126 px at 1366×768). Its head is now one
+  line, the type follows the window height, and it stays unpinned if it still doesn't fit.
+- The motion toggle keeps the visitor's place on the page. Links that haven't scrolled into view can be reached with Tab, and the
+  first-visit intro no longer drops the keyboard focus (this was the timing-dependent test: now 40 of 40 repeats pass).
+- Lag (before → after, local, 1873×919): card tilt reaches 90 % in 441 → 187 ms; reel cards stop 265 → 0 ms after the scroll;
+  project filter settles in 1,170 → 736 ms; layout work while scrolling 80–174 → 4–65 ms per second (CPU slowed 4×).
+  Causes: CSS transitions fighting GSAP on the same transform, stacked tweens per mouse move, double scroll smoothing, a grain layer
+  four times the window, an SVG filter left on while hovering, and font weights updated on every heading each frame.
+- Checked in Chromium, Firefox and WebKit. Playwright suite: 49 tests, 5 of them new for the bugs above. Initial JS 133.1 KB gzip.
+- Lesson: section screenshots use reduced motion, so also look at the page with motion on, and after toggling it.
