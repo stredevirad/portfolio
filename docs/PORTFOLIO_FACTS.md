@@ -108,9 +108,9 @@ Wording rule: describe it as an educational workbench that runs on a laptop CPU 
 - **Team project (team of four). Joshua owned the dispatch and handover layer.** 📝 MASTERPROMPT §1
 - **1st place, THROTTLE** — 16-hour inter-college hackathon. 📝 MASTERPROMPT §1 (no repo evidence; owner's statement)
 
-## Open source (checked 2026-12-26)
+## Open source (checked 2026-12-29)
 
-Merged pull requests, from the public GitHub search for merged pull requests by `stredevirad` outside his own projects, merged on or after 2026-12-01: **14 in 7 projects**.
+Merged pull requests, from the public GitHub search for merged pull requests by `stredevirad` outside his own projects, merged on or after 2026-12-01: **25 in 12 projects**.
 The site's list and both counts come from `src/content/opensource.ts`. Each line was checked against the pull request's commits.
 
 | Project | Pull requests |
@@ -119,9 +119,14 @@ The site's list and both counts come from `src/content/opensource.ts`. Each line
 | libtorrent (`arvidn/libtorrent`) | [#9463](https://github.com/arvidn/libtorrent/pull/9463) |
 | PyBaMM (`pybamm-team/PyBaMM`) | [#6227](https://github.com/pybamm-team/PyBaMM/pull/6227) |
 | pvlib (`pvlib/pvlib-python`) | [#2999](https://github.com/pvlib/pvlib-python/pull/2999) |
-| Open-MSS (`Open-MSS/MSS`) | [#3417](https://github.com/Open-MSS/MSS/pull/3417), [#3425](https://github.com/Open-MSS/MSS/pull/3425), [#3430](https://github.com/Open-MSS/MSS/pull/3430) |
+| Open-MSS (`Open-MSS/MSS`) | [#3417](https://github.com/Open-MSS/MSS/pull/3417), [#3425](https://github.com/Open-MSS/MSS/pull/3425), [#3430](https://github.com/Open-MSS/MSS/pull/3430), [#3435](https://github.com/Open-MSS/MSS/pull/3435), [#3436](https://github.com/Open-MSS/MSS/pull/3436), [#3439](https://github.com/Open-MSS/MSS/pull/3439), [#3440](https://github.com/Open-MSS/MSS/pull/3440) |
 | toqito (`vprusso/toqito`) | [#2217](https://github.com/vprusso/toqito/pull/2217), [#2219](https://github.com/vprusso/toqito/pull/2219), [#2221](https://github.com/vprusso/toqito/pull/2221), [#2107](https://github.com/vprusso/toqito/pull/2107) |
-| RADIS (`radis/radis`) | [#1085](https://github.com/radis/radis/pull/1085) (threshold 300 nm) |
+| RADIS (`radis/radis`) | [#1085](https://github.com/radis/radis/pull/1085) (threshold 300 nm), [#1105](https://github.com/radis/radis/pull/1105) |
+| Sentence Transformers (`huggingface/sentence-transformers`) | [#4788](https://github.com/huggingface/sentence-transformers/pull/4788), [#4789](https://github.com/huggingface/sentence-transformers/pull/4789) |
+| FastMCP (`PrefectHQ/fastmcp`) | [#7987](https://github.com/PrefectHQ/fastmcp/pull/7987) |
+| mitmproxy (`mitmproxy/mitmproxy`) | [#8739](https://github.com/mitmproxy/mitmproxy/pull/8739) |
+| pikepdf (`pikepdf/pikepdf`) | [#800](https://github.com/pikepdf/pikepdf/pull/800) |
+| Artemis (`CERT-Polska/Artemis`) | [#3786](https://github.com/CERT-Polska/Artemis/pull/3786) |
 
 - Also reported: [astropy #21065](https://github.com/astropy/astropy/issues/21065), 8.1.0rc1 failing to write `int8` table columns to FITS. Opened 2026-12-08, closed 2026-12-16 by [#21101](https://github.com/astropy/astropy/pull/21101) from an Astropy member (8 days).
 

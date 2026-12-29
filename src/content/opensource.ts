@@ -43,6 +43,10 @@ export const merged: MergedProject[] = [
       { n: 3417, text: 'Fixed a relative humidity formula that read above 100% in saturated air.' },
       { n: 3425, text: 'Made map projection codes match exactly, so partial codes are no longer accepted.' },
       { n: 3430, text: 'Fixed the config editor, which skipped its warning about placeholder values and could save a file twice.' },
+      { n: 3435, text: 'Kept the config editor’s warning about unsaved changes after an export or a failed save.' },
+      { n: 3436, text: 'Kept the config editor open, with its changes, when its closing question is dismissed.' },
+      { n: 3439, text: 'Fixed an error in the linear view after “remove” and in automatic plots.' },
+      { n: 3440, text: 'Stopped the merge dialog from skipping waypoints of the server’s flight track.' },
     ],
   },
   {
@@ -60,7 +64,43 @@ export const merged: MergedProject[] = [
     name: 'RADIS',
     about: 'infrared spectra',
     repo: 'radis/radis',
-    prs: [{ n: 1085, text: 'Set the refractive index of air to 1 below 300 nm for NumPy scalars too.' }],
+    prs: [
+      { n: 1085, text: 'Set the refractive index of air to 1 below 300 nm for NumPy scalars too.' },
+      { n: 1105, text: 'Made the wavelength conversions between air and vacuum work for 2-D arrays.' },
+    ],
+  },
+  {
+    name: 'Sentence Transformers',
+    about: 'Hugging Face · text and image embeddings',
+    repo: 'huggingface/sentence-transformers',
+    prs: [
+      { n: 4788, text: 'Stopped the no-duplicates samplers from putting the same tensor image in one batch twice.' },
+      { n: 4789, text: 'Fixed trainers that couldn’t be created for text datasets in NumPy format.' },
+    ],
+  },
+  {
+    name: 'FastMCP',
+    about: 'Prefect · framework for MCP servers',
+    repo: 'PrefectHQ/fastmcp',
+    prs: [{ n: 7987, text: 'Let partial functions with postponed type annotations be registered as tools, prompts and resource templates.' }],
+  },
+  {
+    name: 'mitmproxy',
+    about: 'HTTPS proxy',
+    repo: 'mitmproxy/mitmproxy',
+    prs: [{ n: 8739, text: 'Fixed the DNS view, which couldn’t read DNS-over-HTTPS messages.' }],
+  },
+  {
+    name: 'pikepdf',
+    about: 'PDF library',
+    repo: 'pikepdf/pikepdf',
+    prs: [{ n: 800, text: 'Added a SHA-256 check to the release builds, so a changed qpdf download stops the build.' }],
+  },
+  {
+    name: 'Artemis',
+    about: 'CERT Polska · security scanner',
+    repo: 'CERT-Polska/Artemis',
+    prs: [{ n: 3786, text: 'Fixed an error on web pages that declare a character set Python can’t decode.' }],
   },
 ];
 
