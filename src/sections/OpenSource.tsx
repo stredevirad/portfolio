@@ -54,6 +54,15 @@ export function OpenSource() {
             a bug
           </a>{' '}
           in an Astropy release candidate that stopped tables with 8-bit integers from being saved. A core developer fixed it in 8 days.
+          Credited as the reporter of two CVE Binary Tool security advisories:{' '}
+          <a className="link" href="https://github.com/ossf/cve-bin-tool/security/advisories/GHSA-qxfc-c6mj-crpq" target="_blank" rel="noopener noreferrer" data-cursor="open">
+            signature check
+          </a>{' '}
+          (moderate) and{' '}
+          <a className="link" href="https://github.com/ossf/cve-bin-tool/security/advisories/GHSA-pxpm-x4x2-62h8" target="_blank" rel="noopener noreferrer" data-cursor="open">
+            VEX filename
+          </a>{' '}
+          (low).
         </p>
       </div>
     </section>

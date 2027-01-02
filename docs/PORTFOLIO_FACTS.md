@@ -3,6 +3,7 @@
 Every claim on the site must trace to a line in this file. Every line here cites a source:
 either the owner's fact sheet (`MASTERPROMPT §1`, the owner's own statement, treated as the LinkedIn data)
 or a public repo + file, read on **2026-11-21** and again on **2026-12-26** (clones of the default branch at those dates).
+On **2027-01-02** the repos were checked for changes since then: only documentation and two run logs changed, and no number used here.
 "Owner, 2026-12-26" marks a statement Joshua made on that date.
 
 Rule: **never invent a metric, user count, award, date, employer or skill.** Missing is fine; made up is not.
@@ -108,18 +109,18 @@ Wording rule: describe it as an educational workbench that runs on a laptop CPU 
 - **Team project (team of four). Joshua owned the dispatch and handover layer.** 📝 MASTERPROMPT §1
 - **1st place, THROTTLE** — 16-hour inter-college hackathon. 📝 MASTERPROMPT §1 (no repo evidence; owner's statement)
 
-## Open source (checked 2026-12-29)
+## Open source (checked 2027-01-02)
 
-Merged pull requests, from the public GitHub search for merged pull requests by `stredevirad` outside his own projects, merged on or after 2026-12-01: **25 in 12 projects**.
+Merged pull requests, from the public GitHub search for merged pull requests by `stredevirad` outside his own projects: **49 in 18 projects**. The first was merged on 2026-09-09, the other 48 since 2026-12-11.
 The site's list and both counts come from `src/content/opensource.ts`. Each line was checked against the pull request's commits.
 
 | Project | Pull requests |
 |---|---|
-| CVE Binary Tool (`ossf/cve-bin-tool`) | [#6462](https://github.com/ossf/cve-bin-tool/pull/6462) (Alpine minirootfs 3.25.1: 84 of 84 regular files unpacked instead of 11), [#6460](https://github.com/ossf/cve-bin-tool/pull/6460) (Debian 12: 18 products with known CVEs instead of 16), [#6238](https://github.com/ossf/cve-bin-tool/pull/6238) (composer.lock read as UTF-8) |
+| CVE Binary Tool (`ossf/cve-bin-tool`) | [#6462](https://github.com/ossf/cve-bin-tool/pull/6462) (Alpine minirootfs 3.25.1: 84 of 84 regular files unpacked instead of 11), [#6460](https://github.com/ossf/cve-bin-tool/pull/6460) (Debian 12: 18 products with known CVEs instead of 16), [#6238](https://github.com/ossf/cve-bin-tool/pull/6238) (composer.lock read as UTF-8), [#7032](https://github.com/ossf/cve-bin-tool/pull/7032) (`--package-list` and `--input-file` with `--no-scan`), [#6902](https://github.com/ossf/cve-bin-tool/pull/6902), [#6945](https://github.com/ossf/cve-bin-tool/pull/6945), [#6992](https://github.com/ossf/cve-bin-tool/pull/6992), [#6925](https://github.com/ossf/cve-bin-tool/pull/6925), [#7023](https://github.com/ossf/cve-bin-tool/pull/7023) (229 pages: 38 minutes, shown as 10 before), [#6920](https://github.com/ossf/cve-bin-tool/pull/6920), [#6913](https://github.com/ossf/cve-bin-tool/pull/6913), [#6922](https://github.com/ossf/cve-bin-tool/pull/6922), [#6941](https://github.com/ossf/cve-bin-tool/pull/6941), [#6994](https://github.com/ossf/cve-bin-tool/pull/6994), [#6944](https://github.com/ossf/cve-bin-tool/pull/6944), [#6929](https://github.com/ossf/cve-bin-tool/pull/6929), [#6942](https://github.com/ossf/cve-bin-tool/pull/6942) |
 | libtorrent (`arvidn/libtorrent`) | [#9463](https://github.com/arvidn/libtorrent/pull/9463) |
 | PyBaMM (`pybamm-team/PyBaMM`) | [#6227](https://github.com/pybamm-team/PyBaMM/pull/6227) |
 | pvlib (`pvlib/pvlib-python`) | [#2999](https://github.com/pvlib/pvlib-python/pull/2999) |
-| Open-MSS (`Open-MSS/MSS`) | [#3417](https://github.com/Open-MSS/MSS/pull/3417), [#3425](https://github.com/Open-MSS/MSS/pull/3425), [#3430](https://github.com/Open-MSS/MSS/pull/3430), [#3435](https://github.com/Open-MSS/MSS/pull/3435), [#3436](https://github.com/Open-MSS/MSS/pull/3436), [#3439](https://github.com/Open-MSS/MSS/pull/3439), [#3440](https://github.com/Open-MSS/MSS/pull/3440) |
+| Open-MSS (`Open-MSS/MSS`) | [#3417](https://github.com/Open-MSS/MSS/pull/3417), [#3425](https://github.com/Open-MSS/MSS/pull/3425), [#3430](https://github.com/Open-MSS/MSS/pull/3430), [#3435](https://github.com/Open-MSS/MSS/pull/3435), [#3436](https://github.com/Open-MSS/MSS/pull/3436), [#3439](https://github.com/Open-MSS/MSS/pull/3439), [#3440](https://github.com/Open-MSS/MSS/pull/3440), [#3450](https://github.com/Open-MSS/MSS/pull/3450), [#3462](https://github.com/Open-MSS/MSS/pull/3462) |
 | toqito (`vprusso/toqito`) | [#2217](https://github.com/vprusso/toqito/pull/2217), [#2219](https://github.com/vprusso/toqito/pull/2219), [#2221](https://github.com/vprusso/toqito/pull/2221), [#2107](https://github.com/vprusso/toqito/pull/2107) |
 | RADIS (`radis/radis`) | [#1085](https://github.com/radis/radis/pull/1085) (threshold 300 nm), [#1105](https://github.com/radis/radis/pull/1105) |
 | Sentence Transformers (`huggingface/sentence-transformers`) | [#4788](https://github.com/huggingface/sentence-transformers/pull/4788), [#4789](https://github.com/huggingface/sentence-transformers/pull/4789) |
@@ -127,8 +128,15 @@ The site's list and both counts come from `src/content/opensource.ts`. Each line
 | mitmproxy (`mitmproxy/mitmproxy`) | [#8739](https://github.com/mitmproxy/mitmproxy/pull/8739) |
 | pikepdf (`pikepdf/pikepdf`) | [#800](https://github.com/pikepdf/pikepdf/pull/800) |
 | Artemis (`CERT-Polska/Artemis`) | [#3786](https://github.com/CERT-Polska/Artemis/pull/3786) |
+| Unstructured (`Unstructured-IO/unstructured`) | [#5099](https://github.com/Unstructured-IO/unstructured/pull/5099) |
+| Visdom (`fossasia/visdom`) | [#2565](https://github.com/fossasia/visdom/pull/2565), [#2670](https://github.com/fossasia/visdom/pull/2670) |
+| Tortoise ORM (`tortoise/tortoise-orm`) | [#2553](https://github.com/tortoise/tortoise-orm/pull/2553) |
+| lib4sbom (`anthonyharrison/lib4sbom`) | [#141](https://github.com/anthonyharrison/lib4sbom/pull/141) (2,020 files, 20 of them SBOMs: 12.5 s → 0.95 s, measured in the pull request), [#145](https://github.com/anthonyharrison/lib4sbom/pull/145) (Juice Shop example from CycloneDX/bom-examples: 1,115 components instead of 976) |
+| libpysal (`pysal/libpysal`) | [#979](https://github.com/pysal/libpysal/pull/979) |
+| WikiLynx (`flamboyantpenguin/wikilynx`) | [#69](https://github.com/flamboyantpenguin/wikilynx/pull/69) (merged 2026-09-09) |
 
 - Also reported: [astropy #21065](https://github.com/astropy/astropy/issues/21065), 8.1.0rc1 failing to write `int8` table columns to FITS. Opened 2026-12-08, closed 2026-12-16 by [#21101](https://github.com/astropy/astropy/pull/21101) from an Astropy member (8 days).
+- Security advisories of CVE Binary Tool that credit `stredevirad` as the reporter: [GHSA-qxfc-c6mj-crpq](https://github.com/ossf/cve-bin-tool/security/advisories/GHSA-qxfc-c6mj-crpq) (moderate, published 2027-01-02) and [GHSA-pxpm-x4x2-62h8](https://github.com/ossf/cve-bin-tool/security/advisories/GHSA-pxpm-x4x2-62h8) (low, published 2027-01-01).
 
 ## Secondary / lab projects
 
@@ -172,7 +180,7 @@ The site's list and both counts come from `src/content/opensource.ts`. Each line
 - C++ is **not** a headline skill (grammar-tax is C++ but appears as a performance *study*, and C++ is not in the skills list).
 - "Kirito" only inside the hidden easter egg — never in visible copy, titles, meta, sitemap, PDF, README.
 - No invented metrics, testimonials, "clients", visitor counters or fake GitHub stats.
-- Other public repos not in the fact sheet (`student-search`, `activity-points-management-system`, `wikilynx` fork, `joshua-ai-sphere`, `GameJam`, older portfolios) are not featured.
+- Other public repos not in the fact sheet (`student-search`, `activity-points-management-system`, `wikilynx` fork, `joshua-ai-sphere`, `GameJam`, older portfolios) are not featured. The pull request merged into the original WikiLynx is in the open source list.
 
 ## Council (Phase 0) amendments
 

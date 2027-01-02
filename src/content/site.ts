@@ -37,7 +37,7 @@ export const site = {
   metaTitle: 'Joshua Herbert Japheth — AI & Python engineer',
   metaDescription:
     'Joshua Herbert Japheth, AI & Python engineer in Kochi, India. Python backends, LLM apps and merged open-source fixes. Available from May 2027.',
-  lastVerified: '2026-12-26',
+  lastVerified: '2027-01-02',
 } as const;
 
 export const principles = [

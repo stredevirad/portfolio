@@ -15,6 +15,20 @@ export const merged: MergedProject[] = [
       { n: 6462, text: 'Raised the regular files unpacked from an Alpine Linux image from 11 to 84 of 84, by skipping a refused archive entry instead of quitting.' },
       { n: 6460, text: 'Matched Debian package names that include an architecture, so a Debian 12 scan reports 18 vulnerable products instead of 16.' },
       { n: 6238, text: 'Read composer.lock as UTF-8, which fixed a crash when scanning PHP projects on Windows.' },
+      { n: 7032, text: 'Made --no-scan list every component of a package list or input file exactly once, without the vulnerability database.' },
+      { n: 6902, text: 'Fixed .ipk packages in tar.gz format, which weren’t unpacked when the “file” command was missing.' },
+      { n: 6945, text: 'Let a scan finish with an empty CVE database when only EPSS and PURL2CPE, which contain no CVEs, are enabled.' },
+      { n: 6992, text: 'Kept the file name with --strip-scan-dir when a single file is scanned, where reports showed “/.” as its path.' },
+      { n: 6925, text: 'Fixed the timeline of merged HTML reports, which put products on the wrong scan dates.' },
+      { n: 7023, text: 'Corrected the estimated NVD download time without an API key, which said 10 minutes instead of 38 for a full download.' },
+      { n: 6920, text: 'Fixed a crash on Windows when a redirected report has a character that the system’s encoding doesn’t support.' },
+      { n: 6913, text: 'Read renv.lock as UTF-8, which fixed a crash when scanning some R projects on Windows.' },
+      { n: 6922, text: 'Read the lists of wrong package-vendor matches as UTF-8, so a byte-order mark no longer hides their entries on Windows.' },
+      { n: 6941, text: 'Fixed the no-scan summary, which counted components without a file path as having one.' },
+      { n: 6994, text: 'Stopped the HTML and SARIF reports from listing an empty path for components that have none.' },
+      { n: 6944, text: 'Added a SHA-256 check of the Bazel download to the fuzzing job, plus harden-runner, which records the job’s network connections.' },
+      { n: 6929, text: 'Restored harden-runner in the four long Linux test jobs, which had lost it when one job was split.' },
+      { n: 6942, text: 'Updated the guide for adding a data source, which had missing and outdated steps.' },
     ],
   },
   {
@@ -47,6 +61,8 @@ export const merged: MergedProject[] = [
       { n: 3436, text: 'Kept the config editor open, with its changes, when its closing question is dismissed.' },
       { n: 3439, text: 'Fixed an error in the linear view after “remove” and in automatic plots.' },
       { n: 3440, text: 'Stopped the merge dialog from skipping waypoints of the server’s flight track.' },
+      { n: 3450, text: 'Kept selected users visible during a search in the admin window; before, “Delete” also removed the ones that were hidden.' },
+      { n: 3462, text: 'Fixed a test that sometimes failed because it didn’t wait for the server to save the merged waypoints.' },
     ],
   },
   {
@@ -101,6 +117,48 @@ export const merged: MergedProject[] = [
     about: 'CERT Polska · security scanner',
     repo: 'CERT-Polska/Artemis',
     prs: [{ n: 3786, text: 'Fixed an error on web pages that declare a character set Python can’t decode.' }],
+  },
+  {
+    name: 'Unstructured',
+    about: 'document processing for LLM apps',
+    repo: 'Unstructured-IO/unstructured',
+    prs: [{ n: 5099, text: 'Kept the headings of Excel columns that have no data yet, which used to disappear from the table.' }],
+  },
+  {
+    name: 'Visdom',
+    about: 'FOSSASIA · live data visualization',
+    repo: 'fossasia/visdom',
+    prs: [
+      { n: 2565, text: 'Fixed a crash when updating a learning curve whose lines have their own colors or dashes.' },
+      { n: 2670, text: 'Made a new color or dash apply to a line that’s already in the plot, where it was ignored.' },
+    ],
+  },
+  {
+    name: 'Tortoise ORM',
+    about: 'async Python ORM',
+    repo: 'tortoise/tortoise-orm',
+    prs: [{ n: 2553, text: 'Fixed clone(), which shared relations with the original, so clearing them on the copy could delete the original’s.' }],
+  },
+  {
+    name: 'lib4sbom',
+    about: 'library for software bills of materials',
+    repo: 'anthonyharrison/lib4sbom',
+    prs: [
+      { n: 141, text: 'Cut the time to look for SBOMs in a test folder of 2,020 files from 12.5 to 0.95 seconds.' },
+      { n: 145, text: 'Kept CycloneDX components that share a name and version, so the OWASP Juice Shop SBOM keeps all 1,115 instead of 976.' },
+    ],
+  },
+  {
+    name: 'libpysal',
+    about: 'PySAL · spatial analysis',
+    repo: 'pysal/libpysal',
+    prs: [{ n: 979, text: 'Made the graph module read and write GAL files as UTF-8, so IDs in any language work on Windows too.' }],
+  },
+  {
+    name: 'WikiLynx',
+    about: 'Wikipedia racing game',
+    repo: 'flamboyantpenguin/wikilynx',
+    prs: [{ n: 69, text: 'Added a display of the player’s next checkpoint above the Wikipedia page.' }],
   },
 ];
 

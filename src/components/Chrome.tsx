@@ -55,7 +55,7 @@ export function Footer() {
       <div className="wrap footer__grid">
         <div className="footer__row">
           <p>
-            © 2026 {site.name}. Designed and directed by Joshua; built with Claude Code.
+            © 2026–2027 {site.name}. Designed and directed by Joshua; built with Claude Code.
           </p>
           <button type="button" className="link" onClick={() => scrollTo(0)}>
             Back to top <IconArrow style={{ display: 'inline', width: '1em', transform: 'rotate(-90deg)', verticalAlign: '-0.15em' }} />
